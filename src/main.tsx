@@ -17,7 +17,7 @@ const root = createRoot(document.getElementById('root')!)
 if (COMING_SOON) {
   delete document.documentElement.dataset.theme // the splash is dark-only
   void import('./pages/ComingSoon.tsx').then(({ default: ComingSoon }) => {
-    document.title = 'Skald Gaming — Coming Soon'
+    document.title = 'Skald Gaming - Built to Stand Out'
     root.render(<StrictMode><ComingSoon /></StrictMode>)
   })
 } else {
