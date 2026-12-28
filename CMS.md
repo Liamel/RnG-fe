@@ -10,3 +10,7 @@ Use **Edit site** to search or choose a section. Menu controls update navigation
 - Keep field IDs in `src/cms/defaults.json` stable. Stored overrides are keyed by these IDs.
 - To revoke all copies, generate a fresh key with `openssl rand -hex 32` and replace the fragment in the ignored file. Compute the new digest with `node -e "console.log(require('crypto').createHash('sha256').update(require('fs').readFileSync('editor-link.local','utf8').trim().split('#')[1]).digest('hex'))"`. Update only the digest in `wrangler.jsonc` and redeploy.
 - At launch, set the build variable `VITE_COMING_SOON=false` and the Worker variable `PUBLIC_SITE="true"` together to publish saved content. Writes always require the key.
+
+## Contact
+
+The contact form posts to the same Worker at `/api/contact`. Before launch only private preview sessions can submit. The sender is `website@skaldgaming.com` and the fixed recipient in `src/data/contact.ts` is `team@skaldgaming.com`. The visitor's address is set as Reply-To. Keep Cloudflare Email Sending active for skaldgaming.com and verify the recipient when the account requires it. Local Wrangler simulates sending. The form shows confirmation only after the email service accepts the request.

@@ -41,3 +41,15 @@ export async function saveContent(revision: number, changes: Snapshot['values'])
     body: JSON.stringify({ revision, changes }),
   })
 }
+
+export function submitContact(fields: FormData) {
+  return fetch('/api/contact', {
+    method: 'POST',
+    redirect: 'error',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: 'Bearer ' + token } : {}),
+    },
+    body: JSON.stringify(Object.fromEntries(fields)),
+  })
+}

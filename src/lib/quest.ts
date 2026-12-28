@@ -3,7 +3,7 @@
    Progress lives in this browser only (localStorage); everything works without it. */
 import { useSyncExternalStore } from 'react'
 
-export type PageKey = 'home' | 'games' | 'studio' | 'integration' | 'contact'
+export type PageKey = 'home' | 'games' | 'provider' | 'contact'
 
 const KEY = 'skald-quest-v1'
 export const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -18,20 +18,20 @@ export const RANKS = [
 export const ACH = {
   enter:    { t: 'Enter the hall',  d: 'Visit the Skald site',                 xp: 10,  g: 'ᛟ' },
   core:     { t: 'Core ignited',    d: 'Activate the Skald core',              xp: 50,  g: 'ᛊ' },
-  path:     { t: 'Pathfinder',      d: 'Visit all five pages',                 xp: 100, g: 'ᚱ' },
+  path:     { t: 'Pathfinder',      d: 'Visit all four pages',                 xp: 100, g: 'ᚱ' },
   demo:     { t: 'Live player',     d: 'Launch a playable game demo',          xp: 50,  g: 'ᛈ' },
   worlds:   { t: 'World walker',    d: 'Open three games',                     xp: 75,  g: 'ᚹ' },
   spin:     { t: 'First spin',      d: 'Spin the Saga reels',                  xp: 20,  g: 'ᛃ' },
   bigwin:   { t: 'Big win',         d: 'Land three of a kind',                 xp: 100, g: 'ᚷ' },
   deep:     { t: 'Deep diver',      d: 'Scroll to the very bottom of a page',  xp: 25,  g: 'ᛞ' },
-  runes:    { t: 'Rune master',     d: 'Collect all five hidden runes',        xp: 250, g: 'ᚠ' },
-  raven:    { t: 'Signal sent',     d: 'Send a message to the studio',         xp: 100, g: 'ᛗ' },
-  berserk:  { t: 'Berserker',       d: "Secret: type the studio's name",       xp: 75,  g: 'ᛉ', secret: true },
+  runes:    { t: 'Rune master',     d: 'Collect all four hidden runes',        xp: 250, g: 'ᚠ' },
+  raven:    { t: 'Signal sent',     d: 'Send a message to the provider',         xp: 100, g: 'ᛗ' },
+  berserk:  { t: 'Berserker',       d: "Secret: type the provider's name",       xp: 75,  g: 'ᛉ', secret: true },
 } as const
 export type AchId = keyof typeof ACH
 
 // One hidden rune per page; it is rendered by <HiddenRune> inside that page's host element
-export const RUNES: Record<PageKey, string> = { home: 'ᚠ', games: 'ᚢ', studio: 'ᚦ', integration: 'ᚨ', contact: 'ᚱ' }
+export const RUNES: Record<PageKey, string> = { home: 'ᚠ', games: 'ᚢ', provider: 'ᚦ', contact: 'ᚱ' }
 export const RUNE_ORDER = Object.values(RUNES)
 const FREE_SPINS = 5
 
@@ -48,6 +48,8 @@ const today = () => new Date().toISOString().slice(0, 10)
 const fresh = (): State => ({ xp: 0, ach: [], runes: [], visited: [], games: [], spins: { date: today(), left: FREE_SPINS } })
 let S: State
 try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) as string) || {}) } catch { S = fresh() }
+S.visited = S.visited.map(page => page === 'studio' ? 'provider' : page).filter(page => Object.hasOwn(RUNES, page))
+S.runes = S.runes.filter(rune => RUNE_ORDER.includes(rune))
 if (S.spins.date !== today()) S.spins = { date: today(), left: Math.max(S.spins.left, FREE_SPINS) }
 
 const listeners = new Set<() => void>()
@@ -115,8 +117,9 @@ export function reset() {
 
 export function visit(page: PageKey) {
   unlock('enter')
+  if (S.runes.length === RUNE_ORDER.length) unlock('runes')
   if (!S.visited.includes(page)) set({ visited: [...S.visited, page] })
-  if (S.visited.length >= 5) unlock('path')
+  if (Object.keys(RUNES).every(key => S.visited.includes(key))) unlock('path')
 }
 
 export function trackGame(id: string) {

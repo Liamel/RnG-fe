@@ -1,3 +1,4 @@
+import { TEAM_EMAIL } from '../data/contact'
 import { useEffect, useRef, useState } from 'react'
 import { CrtOverlay, Runes } from '../components/Signal'
 import { reduced } from '../lib/quest'
@@ -61,7 +62,7 @@ export default function ComingSoon() {
 
       <footer className="soon-foot">
         <span><span className="age">18+</span>B2B only</span>
-        <a href="mailto:partners@skaldgaming.com">partners@skaldgaming.com</a>
+        <a href={'mailto:' + TEAM_EMAIL}>{TEAM_EMAIL}</a>
         <span><Runes text="Skald Gaming" /> © {new Date().getFullYear()}</span>
       </footer>
       <CrtOverlay />

@@ -1,3 +1,4 @@
+import { TEAM_EMAIL } from '../data/contact'
 import { useCopy } from '../cms/content'
 import { Link } from 'react-router'
 import { navigation } from '../data/nav'
@@ -16,8 +17,7 @@ export default function Footer() {
           <div><h4>{copy.Footer_Games}</h4><ul>
             {copy.Footer_All_games && <li><Link to="/games">{copy.Footer_All_games}</Link></li>}{copy.Footer_Video_Slots && <li><Link to="/games#slots">{copy.Footer_Video_Slots}</Link></li>}</ul></div>
           <div><h4>{copy.Footer_Contact}</h4><ul>
-            {copy.Contact_partnersEmail && <li><a href={'mailto:' + copy.Contact_partnersEmail}>{copy.Contact_partnersEmail}</a></li>}
-            {copy.Contact_supportEmail && <li><a href={'mailto:' + copy.Contact_supportEmail}>{copy.Contact_supportEmail}</a></li>}
+            <li><a href={'mailto:' + TEAM_EMAIL}>{TEAM_EMAIL}</a></li>
             {copy.Footer_Book_a_demo && <li><Link to="/contact">{copy.Footer_Book_a_demo}</Link></li>}</ul></div>
         </div>
         <div className="footer-big" aria-hidden="true">{copy.Footer_SKALD}</div>

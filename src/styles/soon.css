@@ -90,7 +90,7 @@
 }
 .soon-foot > :first-child { display: inline-flex; align-items: center; }
 .soon-foot > :last-child { justify-self: end; }
-.soon-foot a { color: #f2f3f5; transition: color .2s; }
+.soon-foot a { text-transform: none; color: #f2f3f5; transition: color .2s; }
 .soon-foot a:hover { color: var(--red); }
 .soon-foot .rune { text-transform: none; margin-right: 6px; }
 @keyframes soon-fade { from { opacity: 0; transform: translateY(8px); } }

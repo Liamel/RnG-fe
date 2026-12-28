@@ -81,7 +81,6 @@ export function GameOverlays({ children }: { children: ReactNode }) {
                 {g.demo
                   ? <button className="btn btn-red" onClick={() => openDemo(g.id)}>Play demo <span className="ar">▶</span></button>
                   : <Link className="btn btn-red" to={`/contact?game=${g.id}`}>Request demo <span className="ar">↗</span></Link>}
-                <Link className="link" to="/integration">Integrate <span className="ar">↗</span></Link>
               </div>
             </>}
           </div>

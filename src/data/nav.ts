@@ -3,8 +3,7 @@ import type { Copy } from '../cms/content'
 export const menuLabels = {
   '/': 'Menu_Home',
   '/games': 'Menu_Games_Portfolio',
-  '/studio': 'Menu_Studio',
-  '/integration': 'Menu_Integration',
+  '/provider': 'Menu_Studio',
   '/contact': 'Menu_Contact',
 } as const
 

@@ -14,14 +14,12 @@ import { useReveal } from './lib/useReveal'
 import Contact from './pages/Contact'
 import Games from './pages/Games'
 import Home from './pages/Home'
-import Integration from './pages/Integration'
-import Studio from './pages/Studio'
+import Provider from './pages/Provider'
 
 const PAGES: Record<string, { key: PageKey; title: Field }> = {
   '/': { key: 'home', title: 'Titles_Skald_Gaming_Born_to' },
   '/games': { key: 'games', title: 'Titles_Games_Portfolio_Skald_Gaming' },
-  '/studio': { key: 'studio', title: 'Titles_Studio_Skald_Gaming' },
-  '/integration': { key: 'integration', title: 'Titles_Integration_Skald_Gaming' },
+  '/provider': { key: 'provider', title: 'Titles_Studio_Skald_Gaming' },
   '/contact': { key: 'contact', title: 'Titles_Contact_Skald_Gaming' },
 }
 
@@ -52,8 +50,8 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/games" element={<Games />} />
-          <Route path="/studio" element={<Studio />} />
-          <Route path="/integration" element={<Integration />} />
+          <Route path="/provider" element={<Provider />} />
+          <Route path="/studio" element={<Navigate to="/provider" replace />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

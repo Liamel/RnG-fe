@@ -75,7 +75,7 @@ function Hero() {
           <p className="lead">{copy.Home_Original_casino_worlds_with}</p>
           <div className="hero-cta">
             {copy.Home_Explore_our_games && <Link className="btn btn-red" to="/games">{copy.Home_Explore_our_games} <span className="ar">↗</span></Link>}
-            {copy.Home_Inside_the_studio && <Link className="link" to="/studio">{copy.Home_Inside_the_studio} <span className="ar">↗</span></Link>}
+            {copy.Home_Inside_the_studio && <Link className="link" to="/provider">{copy.Home_Inside_the_studio} <span className="ar">↗</span></Link>}
           </div>
         </div>
 
@@ -108,7 +108,7 @@ export default function Home() {
 
       {/* STRIP */}
       <div className="strip" data-preview="ticker">
-        <Ticker items={[copy.Home_Original_worlds, copy.Home_Signature_characters, copy.Home_Proven_maths, copy.Home_Seamless_wallet_API, copy.Home_25_regulated_markets, copy.Home_Mobile_first, copy.Home_Free_rounds_tournaments]} />
+        <Ticker items={[copy.Home_Original_worlds, copy.Home_Signature_characters, copy.Home_Proven_maths, copy.Home_25_regulated_markets, copy.Home_Mobile_first, copy.Home_Free_rounds_tournaments]} />
         <HiddenRune page="home" style={{ right: '2%', top: '50%', transform: 'translateY(-50%)' }} />
       </div>
 
@@ -162,32 +162,7 @@ export default function Home() {
             <span className="label reveal">{copy.Home_Studio_DNA}</span>
             <h2 className="reveal d1">{copy.Home_Character}<br />{copy.Home_over}<br /><span className="r">{copy.Home_copies}</span></h2>
             <p className="lead reveal d2">{copy.Home_A_Skald_game_should}</p>
-            {copy.Home_Meet_the_studio && <Link className="btn btn-line reveal d3" to="/studio">{copy.Home_Meet_the_studio} <span className="ar">↗</span></Link>}
-          </div>
-        </div>
-      </section>
-
-      {/* INTEGRATION */}
-      <section data-preview="connect">
-        <div className="wrap split">
-          <div className="copy">
-            <span className="label reveal">{copy.Home_Connect_your_next_chapter}</span>
-            <h2 className="reveal d1">{copy.Home_Your_platform}<br /><span className="r">{copy.Home_Our_worlds}</span></h2>
-            <p className="lead reveal d2">{copy.Home_One_seamlesswallet_API_or}</p>
-            {copy.Home_Explore_integration && <Link className="link reveal d3" to="/integration">{copy.Home_Explore_integration} <span className="ar">↗</span></Link>}
-          </div>
-          <div className="nodes reveal d2" aria-hidden="true">
-            <svg className="wires" viewBox="0 0 520 400">
-              <circle cx="260" cy="200" r="150" /><circle cx="260" cy="200" r="95" />
-              <path d="M260 200 H180 V80 H100" /><path d="M260 200 H340 V80 H420" />
-              <path d="M260 200 H180 V320 H100" /><path d="M260 200 H340 V320 H420" />
-              <path className="flow" d="M100 80 H180 V200 H260" /><path className="flow" d="M260 200 H340 V320 H420" />
-            </svg>
-            <div className="node" style={{ left: '19.2%', top: '20%' }}>{copy.Home_API}</div>
-            <div className="node" style={{ left: '80.8%', top: '20%' }}>{copy.Home_WALLET}</div>
-            <div className="node n-r" style={{ left: '80.8%', top: '80%' }}>{copy.Home_PLAYERS}</div>
-            <div className="node" style={{ left: '19.2%', top: '80%' }}>{copy.Home_LOBBY}</div>
-            <div className="node hub" style={{ left: '50%', top: '50%' }} data-mark="hub-mark"><Mark className="hub-mark" /></div>
+            {copy.Home_Meet_the_studio && <Link className="btn btn-line reveal d3" to="/provider">{copy.Home_Meet_the_studio} <span className="ar">↗</span></Link>}
           </div>
         </div>
       </section>

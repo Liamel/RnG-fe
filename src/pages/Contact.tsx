@@ -1,3 +1,5 @@
+import { submitContact } from '../cms/access'
+import { TEAM_EMAIL } from '../data/contact'
 import { useCopy } from '../cms/content'
 import { useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router'
@@ -13,6 +15,8 @@ export default function Contact() {
   const copy = useCopy()
   const [params] = useSearchParams()
   const [errors, setErrors] = useState<Record<string, boolean>>({})
+  const [sending, setSending] = useState(false)
+  const [failure, setFailure] = useState('')
   const [sent, setSent] = useState(false)
 
   // /contact?game=<id> pre-fills a demo request; ?code=RUNEMASTER adds the Skald Quest reward code
@@ -20,8 +24,10 @@ export default function Contact() {
   let message = g ? `Hi Skald team, we'd like a demo of ${g.title}.` : ''
   if (params.get('code') === 'RUNEMASTER') message = (message ? message + '\n\n' : '') + 'Rune code: RUNEMASTER (priority demo access)'
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (sending) return
+    setFailure('')
     const form = e.currentTarget
     const next: Record<string, boolean> = {}
     for (const name of REQUIRED) {
@@ -30,9 +36,23 @@ export default function Contact() {
     }
     setErrors(next)
     if (Object.values(next).some(Boolean)) return
-    // TODO: connect to your backend / CRM endpoint here
-    setSent(true)
-    unlock('raven')
+    const data = new FormData(form)
+    setSending(true)
+    try {
+      const response = await submitContact(data)
+      if (response.status === 429) {
+        setFailure('Too many attempts. Try again in a minute.')
+      } else if (response.ok && (await response.json()).sent === true) {
+        setSent(true)
+        unlock('raven')
+      } else {
+        setFailure('We couldn’t send your message. Try again or email us directly.')
+      }
+    } catch {
+      setFailure('Delivery could not be confirmed. Check your connection or email us directly.')
+    } finally {
+      setSending(false)
+    }
   }
   const field = (name: string, full = false) => `field${full ? ' full' : ''}${errors[name] ? ' error' : ''}`
 
@@ -53,20 +73,26 @@ export default function Contact() {
         <div className="wrap contact-grid">
           <div className="form-wrap">
             <form id="contact-form" className="form" noValidate onSubmit={submit} style={sent ? { display: 'none' } : undefined} key={params.toString()}>
-              <div className={field('name')}><label htmlFor="name">{copy.Contact_Name}</label><input id="name" name="name" required autoComplete="name" /><span className="err">{copy.Contact_Required}</span></div>
-              <div className="field"><label htmlFor="company">{copy.Contact_Company}</label><input id="company" name="company" autoComplete="organization" /></div>
-              <div className={field('email')}><label htmlFor="email">{copy.Contact_Work_email}</label><input id="email" name="email" type="email" required autoComplete="email" /><span className="err">{copy.Contact_Enter_a_valid_email}</span></div>
+              <div className={field('name')}><label htmlFor="name">{copy.Contact_Name}</label><input id="name" name="name" maxLength={120} required autoComplete="name" /><span className="err">{copy.Contact_Required}</span></div>
+              <div className="field"><label htmlFor="company">{copy.Contact_Company}</label><input id="company" name="company" maxLength={150} autoComplete="organization" /></div>
+              <div className={field('email')}><label htmlFor="email">{copy.Contact_Work_email}</label><input id="email" name="email" maxLength={254} type="email" required autoComplete="email" /><span className="err">{copy.Contact_Enter_a_valid_email}</span></div>
               <div className={field('topic')}><label htmlFor="topic">{copy.Contact_Topic}</label>
                 <select id="topic" name="topic" required defaultValue={g ? 'demo' : ''}>
                   <option value="">{copy.Contact_Choose}</option>
                   <option value="demo">{copy.Contact_Game_demo}</option>
                   <option value="partnership">{copy.Contact_Commercial_partnership}</option>
-                  <option value="integration">{copy.Contact_Technical_integration}</option>
                   <option value="careers">{copy.Contact_Careers}</option>
                   <option value="press">{copy.Contact_Press_amp_media}</option>
                 </select><span className="err">{copy.Contact_Pick_a_topic}</span></div>
-              <div className={field('message', true)}><label htmlFor="message">{copy.Contact_Message}</label><textarea id="message" name="message" required placeholder={copy.Contact_Markets_platform_timeline} defaultValue={message} /><span className="err">{copy.Contact_Required_2}</span></div>
-              <div className="field full">{copy.Contact_Send_message && <button className="btn btn-red" type="submit" style={{ justifySelf: 'start' }}>{copy.Contact_Send_message} <span className="ar">↗</span></button>}</div>
+              <div className={field('message', true)}><label htmlFor="message">{copy.Contact_Message}</label><textarea id="message" name="message" maxLength={5000} required placeholder={copy.Contact_Markets_platform_timeline} defaultValue={message} /><span className="err">{copy.Contact_Required_2}</span></div>
+              <div className="field full">{copy.Contact_Send_message && <button className="btn btn-red" type="submit" disabled={sending} style={{ justifySelf: 'start' }}>{sending ? 'Sending…' : copy.Contact_Send_message} <span className="ar">↗</span></button>}</div>
+              {failure && <div className="field full" role="alert">{failure}
+                <a className="link" href={'mailto:' + TEAM_EMAIL} onClick={event => {
+                  const data = new FormData(event.currentTarget.closest('form')!)
+                  const body = ['name', 'company', 'email', 'topic', 'message'].map(key => key + ': ' + data.get(key)).join('\n')
+                  event.currentTarget.href = 'mailto:' + TEAM_EMAIL + '?subject=Website%20enquiry&body=' + encodeURIComponent(body)
+                }}>{TEAM_EMAIL}</a>
+              </div>}
             </form>
             <div className="form-success" style={sent ? { display: 'block' } : undefined}>
               <span className="label">{copy.Contact_Message_received}</span>
@@ -76,9 +102,7 @@ export default function Contact() {
           </div>
 
           <div className="side">
-            <div className="side-item"><span className="label">{copy.Contact_Partnerships}</span>{copy.Contact_partnersEmail && <a href={'mailto:' + copy.Contact_partnersEmail}>{copy.Contact_partnersEmail}</a>}</div>
-            <div className="side-item"><span className="label">{copy.Contact_Integration_support}</span>{copy.Contact_supportEmail && <a href={'mailto:' + copy.Contact_supportEmail}>{copy.Contact_supportEmail}</a>}</div>
-            <div className="side-item"><span className="label">{copy.Contact_Careers_2}</span>{copy.Contact_jobsEmail && <a href={'mailto:' + copy.Contact_jobsEmail}>{copy.Contact_jobsEmail}</a>}</div>
+            <div className="side-item"><span className="label">{copy.Contact_Partnerships}</span><a href={'mailto:' + TEAM_EMAIL}>{TEAM_EMAIL}</a></div>
             {/* Placeholder address */}
             <div className="side-item"><span className="label">{copy.Contact_Headquarters}</span><p>{copy.Contact_Your_street_address}<br />{copy.Contact_City_Country}</p></div>
             <div className="side-item"><span className="label">{copy.Contact_Events}</span><p>{copy.Contact_Meet_us_at_the}</p></div>

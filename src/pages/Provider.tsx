@@ -3,7 +3,7 @@ import CtaBox from '../components/CtaBox'
 import HiddenRune from '../components/HiddenRune'
 import { Glitch, Runes } from '../components/Signal'
 
-export default function Studio() {
+export default function Provider() {
   const copy = useCopy()
   return (
     <>
@@ -51,20 +51,7 @@ export default function Studio() {
             <div className="tl reveal"><span className="idx">{copy.Studio_Chapter_02}</span><h3>{copy.Studio_Signature_launch}</h3><p>{copy.Studio_Our_first_flagship_goes}</p></div>
             <div className="tl reveal"><span className="idx">{copy.Studio_Chapter_03}</span><h3>{copy.Studio_Certified_amp_scaling}</h3><p>{copy.Studio_Our_game_server_is}</p></div>
             <div className="tl reveal"><span className="idx">{copy.Studio_Chapter_04}</span><h3>{copy.Studio_Your_chapter}</h3><p>{copy.Studio_40_titles_a_monthly}</p></div>
-            <HiddenRune page="studio" style={{ right: 11, top: -27 }} />
-          </div>
-        </div>
-      </section>
-
-      <section data-preview="team" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <div className="sec-head"><div><span className="label reveal">{copy.Studio_Leadership}</span><h2 className="reveal d1">{copy.Studio_The} <span className="r">{copy.Studio_crew}</span></h2></div></div>
-          {/* Placeholder team: replace names, roles and add photos */}
-          <div className="team">
-            <div className="member reveal"><div className="avatar">{copy.Studio_EH}</div><h4>{copy.Studio_Erik_Halvorsen}</h4><span>{copy.Studio_Chief_Executive}</span></div>
-            <div className="member reveal d1"><div className="avatar">{copy.Studio_AL}</div><h4>{copy.Studio_Astrid_Lund}</h4><span>{copy.Studio_Creative_Director}</span></div>
-            <div className="member reveal d2"><div className="avatar">{copy.Studio_BS}</div><h4>{copy.Studio_Bjorn_Sandvik}</h4><span>{copy.Studio_Head_of_Maths}</span></div>
-            <div className="member reveal d3"><div className="avatar">{copy.Studio_SD}</div><h4>{copy.Studio_Sigrid_Dahl}</h4><span>{copy.Studio_CTO}</span></div>
+            <HiddenRune page="provider" style={{ right: 11, top: -27 }} />
           </div>
         </div>
       </section>

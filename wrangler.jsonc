@@ -10,6 +10,8 @@
     "EDITOR_KEY_SHA256": "e8e8aaf647d9602d3dd987f50ebdf4ac1a59b6be8b723c20579922f637d68b89",
     "PUBLIC_SITE": "false"
   },
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["website@skaldgaming.com"] }],
+  "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "1047", "simple": { "limit": 4, "period": 60 } }],
   "durable_objects": {
     "bindings": [{ "name": "CONTENT", "class_name": "SiteContent" }]
   },

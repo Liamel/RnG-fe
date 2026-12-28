@@ -11,10 +11,18 @@ import './editor.css'
 const fields = Object.keys(defaults) as Field[]
 const section = (key: Field) => key.split('_')[0]
 const sections = [...new Set(fields.map(section))]
-const name = (group: string) => defaults[(group + '_title') as Field] ?? group
-const label = (key: Field) => key.slice(section(key).length + 1).replaceAll('_', ' ').replaceAll(' amp ', ' & ')
+const name = (group: string) => group === 'Studio' ? 'Provider' : defaults[(group + '_title') as Field] ?? group
+// Keep the existing IDs so saved edits and blank overrides survive the rename.
+const labels: Partial<Record<Field, string>> = {
+  Contact_Demos_partnerships_integration_or: 'Contact introduction',
+  Contact_S_005_Contact: 'S 004 Contact',
+  Contact_Partnerships: 'Contact label',
+  Games_Run_campaigns_via_API: 'Free rounds description',
+}
+const label = (key: Field) => labels[key] ?? key.slice(section(key).length + 1)
+  .replaceAll('_', ' ').replaceAll(' amp ', ' & ').replaceAll('Studio', 'Provider').replaceAll('studio', 'provider')
 
-const pages: Record<string, string> = { Home: '/', Games: '/games', Studio: '/studio', Integration: '/integration', Contact: '/contact' }
+const pages: Record<string, string> = { Home: '/', Games: '/games', Studio: '/provider', Contact: '/contact' }
 const initial = new URLSearchParams(location.search).get('section') ?? ''
 
 export default function Editor({ snapshot, full, children }: { snapshot: Snapshot, full: boolean, children: ReactNode }) {
@@ -167,7 +175,7 @@ export default function Editor({ snapshot, full, children }: { snapshot: Snapsho
   return <>
     <Content value={draft}>{children}</Content>
     <button className="cms-toggle" onClick={() => {
-      setGroup(sections.find(item => '/' + item.toLowerCase() === pathname) ?? 'Home')
+      setGroup(sections.find(item => pages[item] === pathname) ?? 'Home')
       setQuery('')
       dialog.current?.showModal()
     }}>Edit site {changed.length > 0 && '• ' + changed.length}</button>
