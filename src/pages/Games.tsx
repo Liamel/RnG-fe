@@ -1,3 +1,4 @@
+import { copy } from '../cms/content'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
 import CtaBox from '../components/CtaBox'
@@ -8,7 +9,7 @@ import { GAMES, type GameType } from '../data/games'
 // three.js is only loaded on this page
 const GameStrip = lazy(() => import('../components/GameStrip'))
 
-const FILTERS: [GameType | 'all', string][] = [['all', 'All'], ['slots', 'Video Slots'], ['holdwin', 'Hold & Win'], ['crash', 'Crash'], ['table', 'Table']]
+const FILTERS: [GameType | 'all', string][] = [['all', copy.Games_All], ['slots', copy.Games_Video_Slots], ['holdwin', copy.Games_Hold_Win], ['crash', copy.Games_Crash], ['table', copy.Games_Table]]
 // hide format filters that currently have no games
 const filters = FILTERS.filter(([f]) => f === 'all' || GAMES.some((g) => g.type === f))
 
@@ -29,7 +30,7 @@ export default function Games() {
 
   return (
     <>
-      <h1 className="sr-only">Games portfolio</h1>
+      <h1 className="sr-only">{copy.Games_Games_portfolio}</h1>
 
       <Suspense fallback={<section className="game-strip"><div className="game-strip-stage" /></section>}>
         <GameStrip />
@@ -46,28 +47,28 @@ export default function Games() {
             </div>
             <label className="search">
               <span>⌕</span>
-              <input id="game-search" type="search" placeholder="Search titles" aria-label="Search games" value={q} onChange={(e) => setQ(e.target.value)} />
+              <input id="game-search" type="search" placeholder={copy.Games_Search_titles} aria-label="Search games" value={q} onChange={(e) => setQ(e.target.value)} />
               <span className="idx">{String(shown).padStart(2, '0')}</span>
             </label>
           </div>
           <div className="games-grid">
             {GAMES.map((g) => <GameCard key={g.id} game={g} hidden={!matches(g)} />)}
           </div>
-          <p className="empty" style={{ display: shown ? 'none' : 'block' }}>No titles match. Try another search.</p>
+          <p className="empty" style={{ display: shown ? 'none' : 'block' }}>{copy.Games_No_titles_match_Try}</p>
         </div>
       </section>
 
       <section style={{ paddingTop: 0 }}>
         <div className="wrap cells c4">
-          <div className="cell reveal"><span className="n">01</span><h3>Monthly drops</h3><p>Two to three new releases a month, with early access for partners.</p></div>
-          <div className="cell reveal d1"><span className="n">02</span><h3>Tournaments</h3><p>Network and operator-level leaderboards on every title.</p></div>
-          <div className="cell reveal d2"><span className="n">03</span><h3>Jackpots</h3><p>Fixed, mystery and progressive jackpots on selected games.</p></div>
-          <div className="cell reveal d3"><span className="n">04</span><h3>Free rounds</h3><p>Run campaigns via API or back office, with no dev work needed.</p></div>
+          <div className="cell reveal"><span className="n">01</span><h3>{copy.Games_Monthly_drops}</h3><p>{copy.Games_Two_to_three_new}</p></div>
+          <div className="cell reveal d1"><span className="n">02</span><h3>{copy.Games_Tournaments}</h3><p>{copy.Games_Network_and_operatorlevel_leaderboards}</p></div>
+          <div className="cell reveal d2"><span className="n">03</span><h3>{copy.Games_Jackpots}</h3><p>{copy.Games_Fixed_mystery_and_progressive}</p></div>
+          <div className="cell reveal d3"><span className="n">04</span><h3>{copy.Games_Free_rounds}</h3><p>{copy.Games_Run_campaigns_via_API}</p></div>
         </div>
       </section>
 
-      <CtaBox label="Demo access" title={<>Play them all<br /><span className="r">before you sign.</span></>}
-        lead="Partner portal with demo links, marketing kits and certificates for every title." to="/contact" cta="Request access" />
+      <CtaBox label={copy.Games_Demo_access} title={<>{copy.Games_Play_them_all}<br /><span className="r">{copy.Games_before_you_sign}</span></>}
+        lead={copy.Games_Partner_portal_with_demo} to="/contact" cta={copy.Games_Request_access} />
     </>
   )
 }

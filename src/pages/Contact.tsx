@@ -1,3 +1,4 @@
+import { copy } from '../cms/content'
 import { useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router'
 import CtaBox from '../components/CtaBox'
@@ -39,11 +40,11 @@ export default function Contact() {
       <section className="page-hero">
         <div className="wrap row">
           <div>
-            <span className="idx">S / 005 · Contact</span>
-            <h1><Glitch>{"Let's build"}</Glitch><br /><span className="r">what's next.</span></h1>
-            <Runes text="Lets build whats next" className="runes-line" />
+            <span className="idx">{copy.Contact_S_005_Contact}</span>
+            <h1><Glitch>{copy.Contact_Lets_build}</Glitch><br /><span className="r">{copy.Contact_whats_next}</span></h1>
+            <Runes text={copy.Contact_Runes} className="runes-line" />
           </div>
-          <p className="lead">Demos, partnerships, integration or careers: tell us what you need and we'll reply within one business day.</p>
+          <p className="lead">{copy.Contact_Demos_partnerships_integration_or}</p>
         </div>
       </section>
 
@@ -51,41 +52,41 @@ export default function Contact() {
         <div className="wrap contact-grid">
           <div className="form-wrap">
             <form id="contact-form" className="form" noValidate onSubmit={submit} style={sent ? { display: 'none' } : undefined} key={params.toString()}>
-              <div className={field('name')}><label htmlFor="name">Name</label><input id="name" name="name" required autoComplete="name" /><span className="err">Required</span></div>
-              <div className="field"><label htmlFor="company">Company</label><input id="company" name="company" autoComplete="organization" /></div>
-              <div className={field('email')}><label htmlFor="email">Work email</label><input id="email" name="email" type="email" required autoComplete="email" /><span className="err">Enter a valid email</span></div>
-              <div className={field('topic')}><label htmlFor="topic">Topic</label>
+              <div className={field('name')}><label htmlFor="name">{copy.Contact_Name}</label><input id="name" name="name" required autoComplete="name" /><span className="err">{copy.Contact_Required}</span></div>
+              <div className="field"><label htmlFor="company">{copy.Contact_Company}</label><input id="company" name="company" autoComplete="organization" /></div>
+              <div className={field('email')}><label htmlFor="email">{copy.Contact_Work_email}</label><input id="email" name="email" type="email" required autoComplete="email" /><span className="err">{copy.Contact_Enter_a_valid_email}</span></div>
+              <div className={field('topic')}><label htmlFor="topic">{copy.Contact_Topic}</label>
                 <select id="topic" name="topic" required defaultValue={g ? 'demo' : ''}>
-                  <option value="">Choose…</option>
-                  <option value="demo">Game demo</option>
-                  <option value="partnership">Commercial partnership</option>
-                  <option value="integration">Technical integration</option>
-                  <option value="careers">Careers</option>
-                  <option value="press">Press &amp; media</option>
-                </select><span className="err">Pick a topic</span></div>
-              <div className={field('message', true)}><label htmlFor="message">Message</label><textarea id="message" name="message" required placeholder="Markets, platform, timeline…" defaultValue={message} /><span className="err">Required</span></div>
-              <div className="field full"><button className="btn btn-red" type="submit" style={{ justifySelf: 'start' }}>Send message <span className="ar">↗</span></button></div>
+                  <option value="">{copy.Contact_Choose}</option>
+                  <option value="demo">{copy.Contact_Game_demo}</option>
+                  <option value="partnership">{copy.Contact_Commercial_partnership}</option>
+                  <option value="integration">{copy.Contact_Technical_integration}</option>
+                  <option value="careers">{copy.Contact_Careers}</option>
+                  <option value="press">{copy.Contact_Press_amp_media}</option>
+                </select><span className="err">{copy.Contact_Pick_a_topic}</span></div>
+              <div className={field('message', true)}><label htmlFor="message">{copy.Contact_Message}</label><textarea id="message" name="message" required placeholder={copy.Contact_Markets_platform_timeline} defaultValue={message} /><span className="err">{copy.Contact_Required_2}</span></div>
+              <div className="field full"><button className="btn btn-red" type="submit" style={{ justifySelf: 'start' }}>{copy.Contact_Send_message} <span className="ar">↗</span></button></div>
             </form>
             <div className="form-success" style={sent ? { display: 'block' } : undefined}>
-              <span className="label">Message received</span>
-              <h3>Signal <span className="dot">received.</span></h3>
-              <p>Thanks! We'll be in touch within one business day.</p>
+              <span className="label">{copy.Contact_Message_received}</span>
+              <h3>{copy.Contact_Signal} <span className="dot">{copy.Contact_received}</span></h3>
+              <p>{copy.Contact_Thanks_Well_be_in}</p>
             </div>
           </div>
 
           <div className="side">
-            <div className="side-item"><span className="label">Partnerships</span><a href="mailto:partners@skaldgaming.com">partners@skaldgaming.com</a></div>
-            <div className="side-item"><span className="label">Integration support</span><a href="mailto:support@skaldgaming.com">support@skaldgaming.com</a></div>
-            <div className="side-item"><span className="label">Careers</span><a href="mailto:jobs@skaldgaming.com">jobs@skaldgaming.com</a></div>
+            <div className="side-item"><span className="label">{copy.Contact_Partnerships}</span><a href={'mailto:' + copy.Contact_partnersEmail}>{copy.Contact_partnersEmail}</a></div>
+            <div className="side-item"><span className="label">{copy.Contact_Integration_support}</span><a href={'mailto:' + copy.Contact_supportEmail}>{copy.Contact_supportEmail}</a></div>
+            <div className="side-item"><span className="label">{copy.Contact_Careers_2}</span><a href={'mailto:' + copy.Contact_jobsEmail}>{copy.Contact_jobsEmail}</a></div>
             {/* Placeholder address */}
-            <div className="side-item"><span className="label">Headquarters</span><p>Your street address<br />City, Country</p></div>
-            <div className="side-item"><span className="label">Events</span><p>Meet us at the major iGaming expos.</p></div>
+            <div className="side-item"><span className="label">{copy.Contact_Headquarters}</span><p>{copy.Contact_Your_street_address}<br />{copy.Contact_City_Country}</p></div>
+            <div className="side-item"><span className="label">{copy.Contact_Events}</span><p>{copy.Contact_Meet_us_at_the}</p></div>
             <HiddenRune page="contact" style={{ right: 13, bottom: 11 }} />
           </div>
         </div>
       </section>
 
-      <CtaBox label="Browse first" title={<>See the<br /><span className="r">portfolio.</span></>} to="/games" cta="View games" />
+      <CtaBox label={copy.Contact_Browse_first} title={<>{copy.Contact_See_the}<br /><span className="r">{copy.Contact_portfolio}</span></>} to="/games" cta={copy.Contact_View_games} />
     </>
   )
 }

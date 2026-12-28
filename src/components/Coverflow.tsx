@@ -1,3 +1,4 @@
+import { copy } from '../cms/content'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { GAMES, typeLabel } from '../data/games'
 import { DemoButton, GameArt, GameTitle } from './GameArt'
@@ -136,7 +137,7 @@ export default function Coverflow() {
         <div className="flow-side">
           <div className="flow-btns">
             <DemoButton game={g} />
-            <button className="btn btn-red" onClick={() => openGame(g.id)}>Explore the game <span className="ar">↗</span></button>
+            <button className="btn btn-red" onClick={() => openGame(g.id)}>{copy.Coverflow_Explore_the_game} <span className="ar">↗</span></button>
           </div>
           <div className="arrows">
             <button aria-label="Previous game" onClick={() => show(cur - 1)}>←</button>

@@ -1,7 +1,13 @@
-export const NAV_LINKS = [
-  ['/', 'Home'],
-  ['/games', 'Games Portfolio'],
-  ['/studio', 'Studio'],
-  ['/integration', 'Integration'],
-  ['/contact', 'Contact'],
-] as const
+import { copy } from '../cms/content'
+
+export const menuLabels = {
+  '/': 'Menu_Home',
+  '/games': 'Menu_Games_Portfolio',
+  '/studio': 'Menu_Studio',
+  '/integration': 'Menu_Integration',
+  '/contact': 'Menu_Contact',
+} as const
+
+export type MenuPath = keyof typeof menuLabels
+export const NAV_LINKS = (copy.Menu_order.split(',') as MenuPath[])
+  .map(path => [path, copy[menuLabels[path]]] as const)

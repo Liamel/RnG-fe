@@ -1,3 +1,4 @@
+import { copy } from './cms/content'
 import { useEffect, useLayoutEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router'
 import Atmosphere from './components/Atmosphere'
@@ -17,11 +18,11 @@ import Integration from './pages/Integration'
 import Studio from './pages/Studio'
 
 const PAGES: Record<string, { key: PageKey; title: string }> = {
-  '/': { key: 'home', title: 'Skald Gaming — Born to Stand Apart' },
-  '/games': { key: 'games', title: 'Games Portfolio — Skald Gaming' },
-  '/studio': { key: 'studio', title: 'Studio — Skald Gaming' },
-  '/integration': { key: 'integration', title: 'Integration — Skald Gaming' },
-  '/contact': { key: 'contact', title: 'Contact — Skald Gaming' },
+  '/': { key: 'home', title: copy.Titles_Skald_Gaming_Born_to },
+  '/games': { key: 'games', title: copy.Titles_Games_Portfolio_Skald_Gaming },
+  '/studio': { key: 'studio', title: copy.Titles_Studio_Skald_Gaming },
+  '/integration': { key: 'integration', title: copy.Titles_Integration_Skald_Gaming },
+  '/contact': { key: 'contact', title: copy.Titles_Contact_Skald_Gaming },
 }
 
 function App() {

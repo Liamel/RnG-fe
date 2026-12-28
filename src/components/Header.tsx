@@ -1,3 +1,4 @@
+import { copy } from '../cms/content'
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { NAV_LINKS } from '../data/nav'
@@ -71,7 +72,7 @@ export default function Header() {
             <svg className="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" /></svg>
           </button>
           <button className="set-toggle crt-toggle" type="button" aria-label={crt ? 'Turn CRT effect off' : 'Turn CRT effect on'} aria-pressed={crt} onClick={toggleCrt}><i />CRT</button>
-          <Link className="btn btn-line nav-cta" to="/contact">Partner with us <span className="ar">↗</span></Link>
+          <Link className="btn btn-line nav-cta" to="/contact">{copy.Menu_Partner_with_us} <span className="ar">↗</span></Link>
           <button className="nav-toggle" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(!open)}><span /><span /><span /></button>
         </div>
       </div>

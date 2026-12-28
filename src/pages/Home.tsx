@@ -1,3 +1,4 @@
+import { copy } from '../cms/content'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import Counter from '../components/Counter'
@@ -62,23 +63,23 @@ function Hero() {
 
       <div className="wrap hero-grid">
         <div>
-          <span className="idx">S / 001 · Independent iGaming studio</span>
-          <span className="label">Games with a signature</span>
+          <span className="idx">{copy.Home_S_001_Independent_iGaming}</span>
+          <span className="label">{copy.Home_Games_with_a_signature}</span>
           <h1>
-            <span className="ln"><span><Glitch>Born</Glitch></span></span>
-            <span className="ln"><span><Glitch>to stand</Glitch></span></span>
-            <span className="ln"><span className="r"><Glitch>apart.</Glitch></span></span>
+            <span className="ln"><span><Glitch>{copy.Home_Born}</Glitch></span></span>
+            <span className="ln"><span><Glitch>{copy.Home_to_stand}</Glitch></span></span>
+            <span className="ln"><span className="r"><Glitch>{copy.Home_apart}</Glitch></span></span>
           </h1>
-          <Runes text="Born to stand apart" className="runes-line" />
-          <p className="lead">Original casino worlds with real character. Every symbol, sound and feature carries the Skald mark.</p>
+          <Runes text={copy.Home_Runes} className="runes-line" />
+          <p className="lead">{copy.Home_Original_casino_worlds_with}</p>
           <div className="hero-cta">
-            <Link className="btn btn-red" to="/games">Explore our games <span className="ar">↗</span></Link>
-            <Link className="link" to="/studio">Inside the studio <span className="ar">↗</span></Link>
+            <Link className="btn btn-red" to="/games">{copy.Home_Explore_our_games} <span className="ar">↗</span></Link>
+            <Link className="link" to="/studio">{copy.Home_Inside_the_studio} <span className="ar">↗</span></Link>
           </div>
         </div>
 
         <div className="hero-hud">
-          <div className="tagline"><span className="idx">Art × Maths × Play</span><br /><span className="label plain" style={{ color: 'var(--ink)' }}>The Skald signature</span></div>
+          <div className="tagline"><span className="idx">{copy.Home_Art_Maths_Play}</span><br /><span className="label plain" style={{ color: 'var(--ink)' }}>{copy.Home_The_Skald_signature}</span></div>
           <div className="status">
             <span className="idx">{active ? 'Skald core / online' : 'Skald core / standby'}</span>
             <button className="core-btn" onClick={(e) => {
@@ -90,9 +91,9 @@ function Hero() {
       </div>
 
       <div className="wrap hero-bar">
-        <span className="mouse idx"><i />Scroll to explore</span>
-        <span className="idx">Skald / Season 01</span>
-        <span className="label">New worlds in production</span>
+        <span className="mouse idx"><i />{copy.Home_Scroll_to_explore}</span>
+        <span className="idx">{copy.Home_Skald_Season_01}</span>
+        <span className="label">{copy.Home_New_worlds_in_production}</span>
       </div>
     </section>
   )
@@ -105,7 +106,7 @@ export default function Home() {
 
       {/* STRIP */}
       <div className="strip">
-        <Ticker items={['Original worlds', 'Signature characters', 'Proven maths', 'Seamless wallet API', '25+ regulated markets', 'Mobile first', 'Free rounds & tournaments']} />
+        <Ticker items={[copy.Home_Original_worlds, copy.Home_Signature_characters, copy.Home_Proven_maths, copy.Home_Seamless_wallet_API, copy.Home_25_regulated_markets, copy.Home_Mobile_first, copy.Home_Free_rounds_tournaments]} />
         <HiddenRune page="home" style={{ right: '2%', top: '50%', transform: 'translateY(-50%)' }} />
       </div>
 
@@ -114,11 +115,11 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-head">
             <div>
-              <span className="label reveal">Studio games</span>
-              <h2 className="reveal d1">Made to<br /><span className="r">hold attention.</span></h2>
-              <Runes text="The sagas" className="sec-rune reveal d2" />
+              <span className="label reveal">{copy.Home_Studio_games}</span>
+              <h2 className="reveal d1">{copy.Home_Made_to}<br /><span className="r">{copy.Home_hold_attention}</span></h2>
+              <Runes text={copy.Home_Runes_2} className="sec-rune reveal d2" />
             </div>
-            <Link className="link reveal d2" to="/games">All games <span className="ar">↗</span></Link>
+            <Link className="link reveal d2" to="/games">{copy.Home_All_games} <span className="ar">↗</span></Link>
           </div>
           <Coverflow />
         </div>
@@ -127,10 +128,10 @@ export default function Home() {
       {/* NUMBERS */}
       <section style={{ paddingTop: 0 }}>
         <div className="wrap cells c4">
-          <div className="cell reveal"><span className="n">01 / Portfolio</span><Counter to="40" suffix="+" /><p>Original titles live and in production.</p></div>
-          <div className="cell reveal d1"><span className="n">02 / Reach</span><Counter to="25" suffix="+" /><p>Regulated markets supported.</p></div>
-          <div className="cell reveal d2"><span className="n">03 / Stability</span><Counter to="99.98" suffix="%" /><p>Platform uptime over 12 months.</p></div>
-          <div className="cell reveal d3"><span className="n">04 / Speed</span><Counter to="14" suffix="d" /><p>Typical time from contract to live.</p></div>
+          <div className="cell reveal"><span className="n">{copy.Home_01_Portfolio}</span><Counter to={copy.Home_Portfolio_number} suffix="+" /><p>{copy.Home_Original_titles_live_and}</p></div>
+          <div className="cell reveal d1"><span className="n">{copy.Home_02_Reach}</span><Counter to={copy.Home_Reach_number} suffix="+" /><p>{copy.Home_Regulated_markets_supported}</p></div>
+          <div className="cell reveal d2"><span className="n">{copy.Home_03_Stability}</span><Counter to={copy.Home_Stability_number} suffix="%" /><p>{copy.Home_Platform_uptime_over_12}</p></div>
+          <div className="cell reveal d3"><span className="n">{copy.Home_04_Speed}</span><Counter to={copy.Home_Speed_number} suffix="d" /><p>{copy.Home_Typical_time_from_contract}</p></div>
         </div>
       </section>
 
@@ -138,10 +139,10 @@ export default function Home() {
       <section className="spin-sec">
         <div className="wrap split">
           <div className="copy">
-            <span className="label reveal">Mini game · Free play</span>
-            <h2 className="reveal d1">Spin<br /><span className="r">the saga.</span></h2>
-            <p className="lead reveal d2">Five free spins a day. Land three of a kind to earn XP and rank up from Initiate to Skald. Find the hidden runes on every page for bonus spins.</p>
-            <p className="idx reveal d3">Just for fun · no real money · no prizes</p>
+            <span className="label reveal">{copy.Home_Mini_game_Free_play}</span>
+            <h2 className="reveal d1">{copy.Home_Spin}<br /><span className="r">{copy.Home_the_saga}</span></h2>
+            <p className="lead reveal d2">{copy.Home_Five_free_spins_a}</p>
+            <p className="idx reveal d3">{copy.Home_Just_for_fun_no}</p>
           </div>
           <SlotMachine />
         </div>
@@ -153,13 +154,13 @@ export default function Home() {
           <div className="visual reveal">
             <div className="beam-x b2" /><div className="beam-x" /><div className="floor" />
             <span data-mark><Mark /></span>
-            <span className="idx cap">The world behind the worlds</span>
+            <span className="idx cap">{copy.Home_The_world_behind_the}</span>
           </div>
           <div className="copy">
-            <span className="label reveal">Studio DNA</span>
-            <h2 className="reveal d1">Character<br />over<br /><span className="r">copies.</span></h2>
-            <p className="lead reveal d2">A Skald game should be recognisable before you read its name. From the first symbol to the whole world, we design with a point of view, then back it with maths that keeps players spinning.</p>
-            <Link className="btn btn-line reveal d3" to="/studio">Meet the studio <span className="ar">↗</span></Link>
+            <span className="label reveal">{copy.Home_Studio_DNA}</span>
+            <h2 className="reveal d1">{copy.Home_Character}<br />{copy.Home_over}<br /><span className="r">{copy.Home_copies}</span></h2>
+            <p className="lead reveal d2">{copy.Home_A_Skald_game_should}</p>
+            <Link className="btn btn-line reveal d3" to="/studio">{copy.Home_Meet_the_studio} <span className="ar">↗</span></Link>
           </div>
         </div>
       </section>
@@ -168,10 +169,10 @@ export default function Home() {
       <section>
         <div className="wrap split">
           <div className="copy">
-            <span className="label reveal">Connect your next chapter</span>
-            <h2 className="reveal d1">Your platform.<br /><span className="r">Our worlds.</span></h2>
-            <p className="lead reveal d2">One seamless-wallet API or your aggregator of choice. Sandbox in a day, live in as little as two weeks.</p>
-            <Link className="link reveal d3" to="/integration">Explore integration <span className="ar">↗</span></Link>
+            <span className="label reveal">{copy.Home_Connect_your_next_chapter}</span>
+            <h2 className="reveal d1">{copy.Home_Your_platform}<br /><span className="r">{copy.Home_Our_worlds}</span></h2>
+            <p className="lead reveal d2">{copy.Home_One_seamlesswallet_API_or}</p>
+            <Link className="link reveal d3" to="/integration">{copy.Home_Explore_integration} <span className="ar">↗</span></Link>
           </div>
           <div className="nodes reveal d2" aria-hidden="true">
             <svg className="wires" viewBox="0 0 520 400">
@@ -180,18 +181,18 @@ export default function Home() {
               <path d="M260 200 H180 V320 H100" /><path d="M260 200 H340 V320 H420" />
               <path className="flow" d="M100 80 H180 V200 H260" /><path className="flow" d="M260 200 H340 V320 H420" />
             </svg>
-            <div className="node" style={{ left: '19.2%', top: '20%' }}>API</div>
-            <div className="node" style={{ left: '80.8%', top: '20%' }}>WALLET</div>
-            <div className="node n-r" style={{ left: '80.8%', top: '80%' }}>PLAYERS</div>
-            <div className="node" style={{ left: '19.2%', top: '80%' }}>LOBBY</div>
+            <div className="node" style={{ left: '19.2%', top: '20%' }}>{copy.Home_API}</div>
+            <div className="node" style={{ left: '80.8%', top: '20%' }}>{copy.Home_WALLET}</div>
+            <div className="node n-r" style={{ left: '80.8%', top: '80%' }}>{copy.Home_PLAYERS}</div>
+            <div className="node" style={{ left: '19.2%', top: '80%' }}>{copy.Home_LOBBY}</div>
             <div className="node hub" style={{ left: '50%', top: '50%' }} data-mark="hub-mark"><Mark className="hub-mark" /></div>
           </div>
         </div>
       </section>
 
       {/* FINAL CTA (glass) */}
-      <CtaBox label="New possibilities" title={<>Your next hit<br /><span className="r">starts here.</span></>}
-        lead="Demo access to the full catalogue, roadmap and integration kit within 24 hours." to="/contact" cta="Make contact" />
+      <CtaBox label={copy.Home_New_possibilities} title={<>{copy.Home_Your_next_hit}<br /><span className="r">{copy.Home_starts_here}</span></>}
+        lead={copy.Home_Demo_access_to_the} to="/contact" cta={copy.Home_Make_contact} />
     </>
   )
 }

@@ -1,3 +1,4 @@
+import { copy } from '../cms/content'
 import { Link } from 'react-router'
 import { NAV_LINKS } from '../data/nav'
 import { Logo } from './Logo'
@@ -8,20 +9,20 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="wrap">
         <div className="footer-grid">
-          <div><Logo /><p>An independent game studio building distinctive casino worlds with unmistakable character.</p></div>
-          <div><h4>Navigate</h4><ul>{NAV_LINKS.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}</ul></div>
-          <div><h4>Games</h4><ul>
-            <li><Link to="/games">All games</Link></li><li><Link to="/games#slots">Video Slots</Link></li></ul></div>
-          <div><h4>Contact</h4><ul>
-            <li><a href="mailto:partners@skaldgaming.com">partners@skaldgaming.com</a></li>
-            <li><a href="mailto:support@skaldgaming.com">support@skaldgaming.com</a></li>
-            <li><Link to="/contact">Book a demo</Link></li></ul></div>
+          <div><Logo /><p>{copy.Footer_An_independent_game_studio}</p></div>
+          <div><h4>{copy.Footer_Navigate}</h4><ul>{NAV_LINKS.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}</ul></div>
+          <div><h4>{copy.Footer_Games}</h4><ul>
+            <li><Link to="/games">{copy.Footer_All_games}</Link></li><li><Link to="/games#slots">{copy.Footer_Video_Slots}</Link></li></ul></div>
+          <div><h4>{copy.Footer_Contact}</h4><ul>
+            <li><a href={'mailto:' + copy.Contact_partnersEmail}>{copy.Contact_partnersEmail}</a></li>
+            <li><a href={'mailto:' + copy.Contact_supportEmail}>{copy.Contact_supportEmail}</a></li>
+            <li><Link to="/contact">{copy.Footer_Book_a_demo}</Link></li></ul></div>
         </div>
-        <div className="footer-big" aria-hidden="true">SKALD</div>
+        <div className="footer-big" aria-hidden="true">{copy.Footer_SKALD}</div>
         <div className="footer-bottom">
-          <span><span className="age">18+</span>Play responsibly · B2B distribution only</span>
-          <Runes text="Skald Gaming" />
-          <span>© {new Date().getFullYear()} Skald Gaming</span>
+          <span><span className="age">18+</span>{copy.Footer_Play_responsibly_B2B_distribution}</span>
+          <Runes text={copy.Footer_Runes} />
+          <span>© {new Date().getFullYear()} {copy.Footer_Skald_Gaming}</span>
         </div>
       </div>
     </footer>

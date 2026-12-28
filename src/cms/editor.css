@@ -1,0 +1,45 @@
+.cms-toggle, .cms {
+  color-scheme: dark;
+  font: 500 14px/1.4 Inter, sans-serif;
+  color: #f7f7fa;
+  background: #111116;
+  border: 1px solid #44444c;
+  box-shadow: 0 12px 50px #0006;
+}
+.cms-toggle {
+  position: fixed;
+  z-index: 2147483647;
+  bottom: 56px;
+  right: 18px;
+  padding: 12px 20px;
+  border-radius: 24px;
+  cursor: pointer;
+}
+.cms { margin: auto 0 auto auto; padding: 0; width: min(100%, 480px); max-width: 100%; max-height: 100dvh }
+.cms::backdrop { background: #0005 }
+.cms-panel { display: flex; flex-direction: column; gap: 16px; padding: 20px; height: 100dvh; box-sizing: border-box }
+.cms-row { display: flex; align-items: center; gap: 10px }
+.cms strong { font-size: 20px; margin-right: auto }
+.cms button, .cms input, .cms textarea, .cms select {
+  background: #202028;
+  color: inherit;
+  font: inherit;
+  min-width: 0;
+  border: 1px solid #393941;
+  border-radius: 8px;
+  padding: 9px;
+}
+.cms input, .cms select { flex: 1 }
+.cms button { cursor: pointer; font-size: 12px }
+.cms button:disabled { opacity: .5; cursor: default }
+.cms-fields { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 3px 8px 3px 3px }
+.cms label { color: #c0c0ce; font-size: 12px; margin-right: auto }
+.cms-fields button { padding: 2px 6px }
+.cms textarea { width: 100%; margin: 6px 0 16px; resize: vertical; box-sizing: border-box }
+.cms .cms-save { background: #cc1836; margin-left: auto; font-size: 14px; padding: 10px 18px }
+.cms button:hover, .cms-toggle:hover { border-color: white }
+.cms :focus-visible { outline: 2px solid #ff5068 }
+.cms [role=alert] { color: #ff9da9 }
+.cms fieldset { padding: 10px; border: 1px solid #393941; border-radius: 8px; margin-bottom: 16px }
+.cms fieldset .cms-row { margin-bottom: 6px }
+.cms fieldset span { margin-right: auto; overflow-wrap: anywhere }
