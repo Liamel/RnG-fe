@@ -10,4 +10,5 @@ export const menuLabels = {
 
 export type MenuPath = keyof typeof menuLabels
 export const NAV_LINKS = (copy.Menu_order.split(',') as MenuPath[])
+  .filter(path => copy[menuLabels[path]])
   .map(path => [path, copy[menuLabels[path]]] as const)

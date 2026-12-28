@@ -18,10 +18,12 @@ export function Glitch({ children }: { children: string }) {
 
 /** Endless scrolling ticker; items alternate with red runes. */
 export function Ticker({ items }: { items: string[] }) {
+  const entries = items.filter(Boolean)
+  if (!entries.length) return null
   const runes = ['ᚨ', 'ᛉ', 'ᚺ', 'ᚲ', 'ᛇ', 'ᛞ', 'ᛟ', 'ᚠ']
   const list = (hidden?: boolean): ReactNode => (
     <ul aria-hidden={hidden || undefined}>
-      {items.flatMap((t, i) => [<li key={t}>{t}</li>, <li key={t + '-r'} className="r">{runes[i % runes.length]}</li>])}
+      {entries.flatMap((t, i) => [<li key={t}>{t}</li>, <li key={t + '-r'} className="r">{runes[i % runes.length]}</li>])}
     </ul>
   )
   return <div className="ticker"><div className="track">{list()}{list(true)}</div></div>

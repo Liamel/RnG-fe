@@ -12,11 +12,11 @@ export default function Footer() {
           <div><Logo /><p>{copy.Footer_An_independent_game_studio}</p></div>
           <div><h4>{copy.Footer_Navigate}</h4><ul>{NAV_LINKS.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}</ul></div>
           <div><h4>{copy.Footer_Games}</h4><ul>
-            <li><Link to="/games">{copy.Footer_All_games}</Link></li><li><Link to="/games#slots">{copy.Footer_Video_Slots}</Link></li></ul></div>
+            {copy.Footer_All_games && <li><Link to="/games">{copy.Footer_All_games}</Link></li>}{copy.Footer_Video_Slots && <li><Link to="/games#slots">{copy.Footer_Video_Slots}</Link></li>}</ul></div>
           <div><h4>{copy.Footer_Contact}</h4><ul>
-            <li><a href={'mailto:' + copy.Contact_partnersEmail}>{copy.Contact_partnersEmail}</a></li>
-            <li><a href={'mailto:' + copy.Contact_supportEmail}>{copy.Contact_supportEmail}</a></li>
-            <li><Link to="/contact">{copy.Footer_Book_a_demo}</Link></li></ul></div>
+            {copy.Contact_partnersEmail && <li><a href={'mailto:' + copy.Contact_partnersEmail}>{copy.Contact_partnersEmail}</a></li>}
+            {copy.Contact_supportEmail && <li><a href={'mailto:' + copy.Contact_supportEmail}>{copy.Contact_supportEmail}</a></li>}
+            {copy.Footer_Book_a_demo && <li><Link to="/contact">{copy.Footer_Book_a_demo}</Link></li>}</ul></div>
         </div>
         <div className="footer-big" aria-hidden="true">{copy.Footer_SKALD}</div>
         <div className="footer-bottom">

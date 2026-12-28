@@ -12,6 +12,7 @@ export function GameArt({ game: g, name = true }: { game: Game; name?: boolean }
 }
 
 export function GameTitle({ game: g }: { game: Game }) {
+  if (!g.title) return null
   return g.logo ? <img className="game-logo" src={g.logo} alt={g.title} decoding="async" /> : <>{g.title}<span className="dot">.</span></>
 }
 
@@ -48,7 +49,7 @@ export function GameCard({ game: g, hidden }: { game: Game; hidden?: boolean }) 
       <div className="game-info">
         <h3>{g.title}</h3>
         <div className="meta">
-          <span>{typeLabel[g.type]} · RTP {g.rtp}</span>
+          <span>{typeLabel[g.type]}{g.rtp && ' · RTP ' + g.rtp}</span>
           <span className="vol" title={`Volatility ${g.vol}/5`}><Vol n={g.vol} /></span>
         </div>
       </div>

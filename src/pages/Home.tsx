@@ -73,8 +73,8 @@ function Hero() {
           <Runes text={copy.Home_Runes} className="runes-line" />
           <p className="lead">{copy.Home_Original_casino_worlds_with}</p>
           <div className="hero-cta">
-            <Link className="btn btn-red" to="/games">{copy.Home_Explore_our_games} <span className="ar">↗</span></Link>
-            <Link className="link" to="/studio">{copy.Home_Inside_the_studio} <span className="ar">↗</span></Link>
+            {copy.Home_Explore_our_games && <Link className="btn btn-red" to="/games">{copy.Home_Explore_our_games} <span className="ar">↗</span></Link>}
+            {copy.Home_Inside_the_studio && <Link className="link" to="/studio">{copy.Home_Inside_the_studio} <span className="ar">↗</span></Link>}
           </div>
         </div>
 
@@ -119,7 +119,7 @@ export default function Home() {
               <h2 className="reveal d1">{copy.Home_Made_to}<br /><span className="r">{copy.Home_hold_attention}</span></h2>
               <Runes text={copy.Home_Runes_2} className="sec-rune reveal d2" />
             </div>
-            <Link className="link reveal d2" to="/games">{copy.Home_All_games} <span className="ar">↗</span></Link>
+            {copy.Home_All_games && <Link className="link reveal d2" to="/games">{copy.Home_All_games} <span className="ar">↗</span></Link>}
           </div>
           <Coverflow />
         </div>
@@ -160,7 +160,7 @@ export default function Home() {
             <span className="label reveal">{copy.Home_Studio_DNA}</span>
             <h2 className="reveal d1">{copy.Home_Character}<br />{copy.Home_over}<br /><span className="r">{copy.Home_copies}</span></h2>
             <p className="lead reveal d2">{copy.Home_A_Skald_game_should}</p>
-            <Link className="btn btn-line reveal d3" to="/studio">{copy.Home_Meet_the_studio} <span className="ar">↗</span></Link>
+            {copy.Home_Meet_the_studio && <Link className="btn btn-line reveal d3" to="/studio">{copy.Home_Meet_the_studio} <span className="ar">↗</span></Link>}
           </div>
         </div>
       </section>
@@ -172,7 +172,7 @@ export default function Home() {
             <span className="label reveal">{copy.Home_Connect_your_next_chapter}</span>
             <h2 className="reveal d1">{copy.Home_Your_platform}<br /><span className="r">{copy.Home_Our_worlds}</span></h2>
             <p className="lead reveal d2">{copy.Home_One_seamlesswallet_API_or}</p>
-            <Link className="link reveal d3" to="/integration">{copy.Home_Explore_integration} <span className="ar">↗</span></Link>
+            {copy.Home_Explore_integration && <Link className="link reveal d3" to="/integration">{copy.Home_Explore_integration} <span className="ar">↗</span></Link>}
           </div>
           <div className="nodes reveal d2" aria-hidden="true">
             <svg className="wires" viewBox="0 0 520 400">

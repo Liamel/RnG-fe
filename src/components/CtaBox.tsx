@@ -13,7 +13,7 @@ export default function CtaBox({ label, title, lead, to, cta }: { label: string;
             <h2>{title}</h2>
             {lead && <p className="lead">{lead}</p>}
           </div>
-          <Link className="btn btn-red" to={to}>{cta} <span className="ar">↗</span></Link>
+          {cta && <Link className="btn btn-red" to={to}>{cta} <span className="ar">↗</span></Link>}
         </div>
       </div>
     </section>

@@ -28,7 +28,12 @@ export class SiteContent extends DurableObject {
       patch = await request.json().catch(() => null)
       if (!patch || typeof patch.changes !== 'object' || !patch.changes) return error(400)
       for (const [key, value] of Object.entries(patch.changes)) {
-        if (!Object.hasOwn(defaults, key) || typeof value !== 'string' || !value.trim() || value.length > 1500) return error(400)
+        if (!Object.hasOwn(defaults, key) || typeof value !== 'string' || value.length > 1500) return error(400)
+        // An explicit empty override removes text. Only the navigation structure is required.
+        if (key !== 'Menu_order' && !value.trim()) {
+          patch.changes[key] = ''
+          continue
+        }
         if (key.endsWith('Email') && !/^[^\s?@]+@[^\s?@]+\.[^\s?@]+$/.test(value)) return error(400)
         if (key === 'Menu_order') {
           const paths = value.split(',')

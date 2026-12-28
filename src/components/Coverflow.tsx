@@ -132,12 +132,12 @@ export default function Coverflow() {
           <span className="label">{[typeLabel[g.type], ...g.grid.split(' · ').filter((p) => p !== typeLabel[g.type])].join(' · ')}</span>
           <h3><GameTitle game={g} /></h3>
           <p>{g.desc}</p>
-          <div className="chips"><span>RTP {g.rtp}</span><span>Max win {g.max}</span><span>Volatility {g.vol}/5</span></div>
+          <div className="chips">{g.rtp && <span>RTP {g.rtp}</span>}{g.max && <span>Max win {g.max}</span>}<span>Volatility {g.vol}/5</span></div>
         </div>
         <div className="flow-side">
           <div className="flow-btns">
             <DemoButton game={g} />
-            <button className="btn btn-red" onClick={() => openGame(g.id)}>{copy.Coverflow_Explore_the_game} <span className="ar">↗</span></button>
+            {copy.Coverflow_Explore_the_game && <button className="btn btn-red" onClick={() => openGame(g.id)}>{copy.Coverflow_Explore_the_game} <span className="ar">↗</span></button>}
           </div>
           <div className="arrows">
             <button aria-label="Previous game" onClick={() => show(cur - 1)}>←</button>

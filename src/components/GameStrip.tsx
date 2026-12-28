@@ -199,12 +199,12 @@ export default function GameStrip() {
         <div className="game-strip-hud">
           <div className="game-strip-num">{pad(active + 1)}<small>/ {pad(n)}</small></div>
           <div className="game-strip-info" key={active}>
-            <span className="label">{typeLabel[g.type]} {copy.GameStrip_RTP} {g.rtp}</span>
-            <h2>{g.title}<span className="dot">.</span></h2>
+            <span className="label">{typeLabel[g.type]} {g.rtp && copy.GameStrip_RTP} {g.rtp}</span>
+            {g.title && <h2>{g.title}<span className="dot">.</span></h2>}
           </div>
           <div className="game-strip-btns">
             <DemoButton game={g} />
-            <button className="btn btn-red" onClick={() => openGame(g.id)}>{copy.GameStrip_Explore} <span className="ar">↗</span></button>
+            {copy.GameStrip_Explore && <button className="btn btn-red" onClick={() => openGame(g.id)}>{copy.GameStrip_Explore} <span className="ar">↗</span></button>}
           </div>
         </div>
         <span className="game-strip-hint idx" aria-hidden="true">{copy.GameStrip_Scroll_to_view}</span>

@@ -744,3 +744,7 @@ pre .k { color: var(--red); } pre .s { color: #9fe3c8; } pre .n { color: #ffc46b
 .demo.protected .demo-ext { margin-left: 0; }
 @media (max-width: 900px) { .demo.protected .demo-hint { display: none; } .demo.protected .demo-ext { margin-left: auto; } }
 @media (max-width: 600px) { .demo.protected .demo-ext { display: inline-flex; font-size: 8px; } }
+
+/* Cleared CMS text should leave no label decoration or paragraph spacing. */
+:is(main, .site-footer) :is(.label, .idx, .rune, p, h3, h4):empty,
+.hero-cta:empty { display: none; }

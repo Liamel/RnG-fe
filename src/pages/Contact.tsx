@@ -65,7 +65,7 @@ export default function Contact() {
                   <option value="press">{copy.Contact_Press_amp_media}</option>
                 </select><span className="err">{copy.Contact_Pick_a_topic}</span></div>
               <div className={field('message', true)}><label htmlFor="message">{copy.Contact_Message}</label><textarea id="message" name="message" required placeholder={copy.Contact_Markets_platform_timeline} defaultValue={message} /><span className="err">{copy.Contact_Required_2}</span></div>
-              <div className="field full"><button className="btn btn-red" type="submit" style={{ justifySelf: 'start' }}>{copy.Contact_Send_message} <span className="ar">↗</span></button></div>
+              <div className="field full">{copy.Contact_Send_message && <button className="btn btn-red" type="submit" style={{ justifySelf: 'start' }}>{copy.Contact_Send_message} <span className="ar">↗</span></button>}</div>
             </form>
             <div className="form-success" style={sent ? { display: 'block' } : undefined}>
               <span className="label">{copy.Contact_Message_received}</span>
@@ -75,9 +75,9 @@ export default function Contact() {
           </div>
 
           <div className="side">
-            <div className="side-item"><span className="label">{copy.Contact_Partnerships}</span><a href={'mailto:' + copy.Contact_partnersEmail}>{copy.Contact_partnersEmail}</a></div>
-            <div className="side-item"><span className="label">{copy.Contact_Integration_support}</span><a href={'mailto:' + copy.Contact_supportEmail}>{copy.Contact_supportEmail}</a></div>
-            <div className="side-item"><span className="label">{copy.Contact_Careers_2}</span><a href={'mailto:' + copy.Contact_jobsEmail}>{copy.Contact_jobsEmail}</a></div>
+            <div className="side-item"><span className="label">{copy.Contact_Partnerships}</span>{copy.Contact_partnersEmail && <a href={'mailto:' + copy.Contact_partnersEmail}>{copy.Contact_partnersEmail}</a>}</div>
+            <div className="side-item"><span className="label">{copy.Contact_Integration_support}</span>{copy.Contact_supportEmail && <a href={'mailto:' + copy.Contact_supportEmail}>{copy.Contact_supportEmail}</a>}</div>
+            <div className="side-item"><span className="label">{copy.Contact_Careers_2}</span>{copy.Contact_jobsEmail && <a href={'mailto:' + copy.Contact_jobsEmail}>{copy.Contact_jobsEmail}</a>}</div>
             {/* Placeholder address */}
             <div className="side-item"><span className="label">{copy.Contact_Headquarters}</span><p>{copy.Contact_Your_street_address}<br />{copy.Contact_City_Country}</p></div>
             <div className="side-item"><span className="label">{copy.Contact_Events}</span><p>{copy.Contact_Meet_us_at_the}</p></div>

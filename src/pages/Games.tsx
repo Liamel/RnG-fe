@@ -11,7 +11,7 @@ const GameStrip = lazy(() => import('../components/GameStrip'))
 
 const FILTERS: [GameType | 'all', string][] = [['all', copy.Games_All], ['slots', copy.Games_Video_Slots], ['holdwin', copy.Games_Hold_Win], ['crash', copy.Games_Crash], ['table', copy.Games_Table]]
 // hide format filters that currently have no games
-const filters = FILTERS.filter(([f]) => f === 'all' || GAMES.some((g) => g.type === f))
+const filters = FILTERS.filter(([f, label]) => label && (f === 'all' || GAMES.some((g) => g.type === f)))
 
 export default function Games() {
   const { hash } = useLocation()

@@ -68,7 +68,7 @@ export default function Integration() {
           <div>
             <p className="lead">{copy.Integration_Connect_once_to_our}</p>
             <div className="hero-cta" style={{ marginTop: 18 }}>
-              <Link className="btn btn-red" to="/contact">{copy.Integration_Get_sandbox_keys} <span className="ar">↗</span></Link>
+              {copy.Integration_Get_sandbox_keys && <Link className="btn btn-red" to="/contact">{copy.Integration_Get_sandbox_keys} <span className="ar">↗</span></Link>}
             </div>
           </div>
         </div>
@@ -92,7 +92,7 @@ export default function Integration() {
             <span className="label reveal">{copy.Integration_Developerfirst}</span>
             <h2 className="reveal d1">{copy.Integration_Clean_REST}<br /><span className="r">{copy.Integration_Signed_amp_fast}</span></h2>
             <p className="lead reveal d2">{copy.Integration_A_compact_API_with}</p>
-            <Link className="link reveal d3" to="/contact">{copy.Integration_Request_full_docs} <span className="ar">↗</span></Link>
+            {copy.Integration_Request_full_docs && <Link className="link reveal d3" to="/contact">{copy.Integration_Request_full_docs} <span className="ar">↗</span></Link>}
           </div>
           <CodeBlock />
         </div>

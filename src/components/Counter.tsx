@@ -29,5 +29,5 @@ export default function Counter({ to, suffix = '' }: { to: string; suffix?: stri
     return () => { io.disconnect(); cancelAnimationFrame(raf) }
   }, [to, suffix])
 
-  return <span className="big" ref={ref} />
+  return to ? <span className="big" ref={ref} /> : null
 }

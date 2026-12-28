@@ -67,10 +67,10 @@ export function GameOverlays({ children }: { children: ReactNode }) {
               <h3><GameTitle game={g} /></h3>
               <p>{g.desc}</p>
               <div className="specs">
-                <div><small>RTP</small><b>{g.rtp}</b></div>
-                <div><small>Max win</small><b>{g.max}</b></div>
+                {g.rtp && <div><small>RTP</small><b>{g.rtp}</b></div>}
+                {g.max && <div><small>Max win</small><b>{g.max}</b></div>}
                 <div><small>Volatility</small><b>{g.vol}/5</b></div>
-                <div style={{ gridColumn: 'span 2' }}><small>Format</small><b>{g.grid}</b></div>
+                {g.grid && <div style={{ gridColumn: 'span 2' }}><small>Format</small><b>{g.grid}</b></div>}
                 <div><small>Platform</small><b>HTML5</b></div>
               </div>
               <div className="hero-cta" style={{ marginTop: 'auto' }}>
