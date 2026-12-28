@@ -1,12 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
-import { findGame, typeLabel } from '../data/games'
+import defaults from '../cms/defaults.json'
+import { gamesFor, useGames, typeLabel } from '../data/games'
 import { OverlaysContext } from '../lib/overlays'
 import { trackGame, unlock } from '../lib/quest'
 import { GameArt, GameTitle } from './GameArt'
 
+const catalogue = gamesFor(defaults)
+
 /** Game details modal + live demo player, shared by every page. */
 export function GameOverlays({ children }: { children: ReactNode }) {
+  const games = useGames()
   const [modalId, setModalId] = useState<string | null>(null)
   const [modalOpen, setModalOpen] = useState(false)
   const [demoId, setDemoId] = useState<string | null>(null)
@@ -16,13 +20,13 @@ export function GameOverlays({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
 
   const openGame = useCallback((id: string) => {
-    if (!findGame(id)) return
+    if (!catalogue.some(g => g.id === id)) return
     trackGame(id)
     setModalId(id)
     setModalOpen(true)
   }, [])
   const openDemo = useCallback((id: string) => {
-    if (!findGame(id)?.demo) return
+    if (!catalogue.find(g => g.id === id)?.demo) return
     setModalOpen(false)
     setDemoId(id)
     setDemoLoaded(false)
@@ -49,8 +53,8 @@ export function GameOverlays({ children }: { children: ReactNode }) {
     return () => removeEventListener('keydown', onKey)
   }, [])
 
-  const g = findGame(modalId)
-  const d = findGame(demoId)
+  const g = games.find(game => game.id === modalId)
+  const d = games.find(game => game.id === demoId)
 
   return (
     <OverlaysContext value={ctx}>

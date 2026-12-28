@@ -7,7 +7,7 @@ export default function Counter({ to, suffix = '' }: { to: string; suffix?: stri
 
   useEffect(() => {
     const el = ref.current
-    if (!el) return
+    if (!el || !/^\d{1,8}(\.\d{1,3})?$/.test(to)) return
     const end = parseFloat(to), dec = (to.split('.')[1] || '').length
     const fmt = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec })
     let raf = 0

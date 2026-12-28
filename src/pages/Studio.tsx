@@ -1,12 +1,13 @@
-import { copy } from '../cms/content'
+import { useCopy } from '../cms/content'
 import CtaBox from '../components/CtaBox'
 import HiddenRune from '../components/HiddenRune'
 import { Glitch, Runes } from '../components/Signal'
 
 export default function Studio() {
+  const copy = useCopy()
   return (
     <>
-      <section className="page-hero">
+      <section data-preview="hero" className="page-hero">
         <div className="wrap row">
           <div>
             <span className="idx">{copy.Studio_S_003_The_studio}</span>
@@ -17,7 +18,7 @@ export default function Studio() {
         </div>
       </section>
 
-      <section>
+      <section data-preview="manifesto">
         <div className="wrap">
           <span className="label reveal">{copy.Studio_Manifesto}</span>
           <p className="manifesto reveal d1" style={{ marginTop: 24 }}>
@@ -26,7 +27,7 @@ export default function Studio() {
         </div>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
+      <section data-preview="production" style={{ paddingTop: 0 }}>
         <div className="wrap split">
           <div className="visual reveal">
             <img src="/assets/skald-scene.webp" alt="Glowing red Skald skull emblem in a dark stone hall" loading="lazy" width="1672" height="941" />
@@ -40,7 +41,7 @@ export default function Studio() {
         </div>
       </section>
 
-      <section>
+      <section data-preview="timeline">
         <div className="wrap">
           <div className="sec-head">
             <div><span className="label reveal">{copy.Studio_Timeline}</span><h2 className="reveal d1">{copy.Studio_The_story}<br /><span className="r">{copy.Studio_so_far}</span></h2></div>
@@ -55,7 +56,7 @@ export default function Studio() {
         </div>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
+      <section data-preview="team" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="sec-head"><div><span className="label reveal">{copy.Studio_Leadership}</span><h2 className="reveal d1">{copy.Studio_The} <span className="r">{copy.Studio_crew}</span></h2></div></div>
           {/* Placeholder team: replace names, roles and add photos */}

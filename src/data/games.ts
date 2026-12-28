@@ -1,4 +1,4 @@
-import { copy } from '../cms/content'
+import { useCopy, type Copy } from '../cms/content'
 /* Skald Gaming — game catalogue (real titles only).
    Maths specs and descriptions are placeholders until confirmed.
    The first entry is the featured game (centre of the Home showcase).
@@ -31,7 +31,7 @@ export interface Game {
 
 export const typeLabel: Record<GameType, string> = { slots: 'Video Slot', holdwin: 'Hold & Win', crash: 'Crash', table: 'Table' }
 
-export const GAMES: Game[] = [
+export const gamesFor = (copy: Copy): Game[] => [
   { id: 'juicy-fruits', title: copy.juicyfruits_title, type: 'slots', glyph: '7', tag: 'new', status: copy.juicyfruits_status,
     rtp: copy.juicyfruits_rtp, vol: 3, max: copy.juicyfruits_max, grid: copy.juicyfruits_grid,
     img: '/assets/games/juicy-fruits-thumb.webp?v=2', logo: '/assets/games/juicy-fruits-logo.webp', demo: 'https://skaldsevens.vercel.app/', demoProtected: true,
@@ -64,4 +64,4 @@ export const GAMES: Game[] = [
     desc: copy.aniwilder_desc },
 ]
 
-export const findGame = (id: string | null | undefined) => GAMES.find((g) => g.id === id)
+export const useGames = () => gamesFor(useCopy())

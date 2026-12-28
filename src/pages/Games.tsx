@@ -1,19 +1,20 @@
-import { copy } from '../cms/content'
+import { useCopy } from '../cms/content'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
 import CtaBox from '../components/CtaBox'
 import { GameCard } from '../components/GameArt'
 import HiddenRune from '../components/HiddenRune'
-import { GAMES, type GameType } from '../data/games'
+import { useGames, type GameType } from '../data/games'
 
 // three.js is only loaded on this page
 const GameStrip = lazy(() => import('../components/GameStrip'))
 
-const FILTERS: [GameType | 'all', string][] = [['all', copy.Games_All], ['slots', copy.Games_Video_Slots], ['holdwin', copy.Games_Hold_Win], ['crash', copy.Games_Crash], ['table', copy.Games_Table]]
-// hide format filters that currently have no games
-const filters = FILTERS.filter(([f, label]) => label && (f === 'all' || GAMES.some((g) => g.type === f)))
-
 export default function Games() {
+  const copy = useCopy()
+  const games = useGames()
+  const FILTERS: [GameType | 'all', string][] = [['all', copy.Games_All], ['slots', copy.Games_Video_Slots], ['holdwin', copy.Games_Hold_Win], ['crash', copy.Games_Crash], ['table', copy.Games_Table]]
+  // hide format filters that currently have no games
+  const filters = FILTERS.filter(([f, label]) => label && (f === 'all' || games.some((g) => g.type === f)))
   const { hash } = useLocation()
   const [current, setCurrent] = useState<string>('all')
   const [q, setQ] = useState('')
@@ -22,21 +23,21 @@ export default function Games() {
   useEffect(() => {
     const f = hash.slice(1)
     if (filters.some(([k]) => k === f)) setCurrent(f)
-  }, [hash])
+  }, [hash, filters])
 
   const query = q.trim().toLowerCase()
-  const matches = (g: typeof GAMES[number]) => (current === 'all' || g.type === current) && (!query || g.title.toLowerCase().includes(query))
-  const shown = GAMES.filter(matches).length
+  const matches = (g: typeof games[number]) => (current === 'all' || g.type === current) && (!query || g.title.toLowerCase().includes(query))
+  const shown = games.filter(matches).length
 
   return (
     <>
       <h1 className="sr-only">{copy.Games_Games_portfolio}</h1>
 
-      <Suspense fallback={<section className="game-strip"><div className="game-strip-stage" /></section>}>
+      <Suspense fallback={<section data-preview="strip" className="game-strip"><div className="game-strip-stage" /></section>}>
         <GameStrip />
       </Suspense>
 
-      <section style={{ paddingTop: 48 }}>
+      <section data-preview="catalogue" style={{ paddingTop: 48 }}>
         <HiddenRune page="games" style={{ right: '4%', top: 18 }} />
         <div className="wrap">
           <div className="toolbar">
@@ -52,13 +53,13 @@ export default function Games() {
             </label>
           </div>
           <div className="games-grid">
-            {GAMES.map((g) => <GameCard key={g.id} game={g} hidden={!matches(g)} />)}
+            {games.map((g) => <GameCard key={g.id} game={g} hidden={!matches(g)} />)}
           </div>
           <p className="empty" style={{ display: shown ? 'none' : 'block' }}>{copy.Games_No_titles_match_Try}</p>
         </div>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
+      <section data-preview="features" style={{ paddingTop: 0 }}>
         <div className="wrap cells c4">
           <div className="cell reveal"><span className="n">01</span><h3>{copy.Games_Monthly_drops}</h3><p>{copy.Games_Two_to_three_new}</p></div>
           <div className="cell reveal d1"><span className="n">02</span><h3>{copy.Games_Tournaments}</h3><p>{copy.Games_Network_and_operatorlevel_leaderboards}</p></div>

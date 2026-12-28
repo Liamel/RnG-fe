@@ -1,4 +1,4 @@
-import { copy } from './cms/content'
+import { useCopy, type Field } from './cms/content'
 import { useEffect, useLayoutEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router'
 import Atmosphere from './components/Atmosphere'
@@ -17,27 +17,31 @@ import Home from './pages/Home'
 import Integration from './pages/Integration'
 import Studio from './pages/Studio'
 
-const PAGES: Record<string, { key: PageKey; title: string }> = {
-  '/': { key: 'home', title: copy.Titles_Skald_Gaming_Born_to },
-  '/games': { key: 'games', title: copy.Titles_Games_Portfolio_Skald_Gaming },
-  '/studio': { key: 'studio', title: copy.Titles_Studio_Skald_Gaming },
-  '/integration': { key: 'integration', title: copy.Titles_Integration_Skald_Gaming },
-  '/contact': { key: 'contact', title: copy.Titles_Contact_Skald_Gaming },
+const PAGES: Record<string, { key: PageKey; title: Field }> = {
+  '/': { key: 'home', title: 'Titles_Skald_Gaming_Born_to' },
+  '/games': { key: 'games', title: 'Titles_Games_Portfolio_Skald_Gaming' },
+  '/studio': { key: 'studio', title: 'Titles_Studio_Skald_Gaming' },
+  '/integration': { key: 'integration', title: 'Titles_Integration_Skald_Gaming' },
+  '/contact': { key: 'contact', title: 'Titles_Contact_Skald_Gaming' },
 }
 
 function App() {
   const { pathname } = useLocation()
   const page = PAGES[pathname]
+  const copy = useCopy()
+  const title = page && copy[page.title]
+  useLayoutEffect(() => {
+    if (title !== undefined) document.title = title
+  }, [title])
 
   useLayoutEffect(() => {
     if (!page) return
     scrollTo(0, 0)
-    document.title = page.title
     document.body.dataset.page = page.key
   }, [page])
   // a passive effect, so <QuestLayer> is already listening for the achievement toasts
   useEffect(() => { if (page) visit(page.key) }, [page])
-  useReveal(pathname)
+  useReveal(copy, pathname)
   useGlitch(pathname)
 
   return (

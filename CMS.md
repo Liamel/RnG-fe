@@ -2,7 +2,7 @@
 
 The private URL is kept in the ignored file `editor-link.local`. Share the whole URL privately. Anyone with a copy can edit. The browser removes the fragment and query on entry and keeps the key in session storage for that tab. **Exit preview** clears it.
 
-Use **Edit site** to search or choose a section. Menu controls update navigation in both the header and footer. **Save & refresh** writes to the production Cloudflare Durable Object and reloads this tab. Refresh other previews to see the changes. Clear any text field and save to hide it. Whitespace alone also counts as blank. **Default** restores a field's bundled value on the next save. If someone saved first, copy your edits and reload before retrying.
+Use **Edit site** to search or choose a section. Menu controls update navigation in both the header and footer. **Open full editor** opens a new tab with the current draft. Move it to a second display. Selecting a page and focusing its fields moves the paired preview to that section. Changes are shared between the two tabs while typing. **Save changes** writes to the production Cloudflare Durable Object. Refresh other independent sessions to see the changes. Close the editor tab to keep the site open, or use **Exit preview** to leave both tabs. Clear any text field and save to hide it. Whitespace alone also counts as blank. **Default** restores a field's bundled value on the next save. If someone saved first, copy your edits and reload before retrying.
 
 ## Maintenance
 

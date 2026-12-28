@@ -1,21 +1,22 @@
-import { copy } from '../cms/content'
+import { useCopy } from '../cms/content'
 import { useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router'
 import CtaBox from '../components/CtaBox'
 import HiddenRune from '../components/HiddenRune'
 import { Glitch, Runes } from '../components/Signal'
-import { findGame } from '../data/games'
+import { useGames } from '../data/games'
 import { unlock } from '../lib/quest'
 
 const REQUIRED = ['name', 'email', 'topic', 'message'] as const
 
 export default function Contact() {
+  const copy = useCopy()
   const [params] = useSearchParams()
   const [errors, setErrors] = useState<Record<string, boolean>>({})
   const [sent, setSent] = useState(false)
 
   // /contact?game=<id> pre-fills a demo request; ?code=RUNEMASTER adds the Skald Quest reward code
-  const g = findGame(params.get('game'))
+  const g = useGames().find(game => game.id === params.get('game'))
   let message = g ? `Hi Skald team, we'd like a demo of ${g.title}.` : ''
   if (params.get('code') === 'RUNEMASTER') message = (message ? message + '\n\n' : '') + 'Rune code: RUNEMASTER (priority demo access)'
 
@@ -37,7 +38,7 @@ export default function Contact() {
 
   return (
     <>
-      <section className="page-hero">
+      <section data-preview="hero" className="page-hero">
         <div className="wrap row">
           <div>
             <span className="idx">{copy.Contact_S_005_Contact}</span>
@@ -48,7 +49,7 @@ export default function Contact() {
         </div>
       </section>
 
-      <section style={{ paddingTop: 48 }}>
+      <section data-preview="contact" style={{ paddingTop: 48 }}>
         <div className="wrap contact-grid">
           <div className="form-wrap">
             <form id="contact-form" className="form" noValidate onSubmit={submit} style={sent ? { display: 'none' } : undefined} key={params.toString()}>

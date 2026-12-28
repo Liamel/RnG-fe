@@ -1,4 +1,4 @@
-import { copy } from '../cms/content'
+import type { Copy } from '../cms/content'
 
 export const menuLabels = {
   '/': 'Menu_Home',
@@ -9,6 +9,6 @@ export const menuLabels = {
 } as const
 
 export type MenuPath = keyof typeof menuLabels
-export const NAV_LINKS = (copy.Menu_order.split(',') as MenuPath[])
+export const navigation = (copy: Copy) => (copy.Menu_order.split(',') as MenuPath[])
   .filter(path => copy[menuLabels[path]])
   .map(path => [path, copy[menuLabels[path]]] as const)

@@ -1,16 +1,9 @@
-import { copy } from '../cms/content'
+import { useCopy } from '../cms/content'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
-import { GAMES, typeLabel } from '../data/games'
+import { useGames, typeLabel } from '../data/games'
 import { DemoButton, GameArt, GameTitle } from './GameArt'
 import { useGameOverlays } from '../lib/overlays'
 
-// Showcase order: the featured game (first in the catalogue) sits at index 0 = centre;
-// other titles with real artwork alternate to its right and left, placeholders fill the far side.
-const [featured, ...others] = GAMES
-const real = others.filter((g) => g.img), rest = others.filter((g) => !g.img)
-const right = real.filter((_, i) => i % 2 === 0), left = real.filter((_, i) => i % 2 === 1)
-const games = [featured, ...right, ...rest, ...left.reverse()]
-const n = games.length
 const pad = (v: number) => String(v).padStart(2, '0')
 
 const useMobile = () => {
@@ -25,11 +18,19 @@ const useMobile = () => {
 
 /** 3D coverflow game showcase (home). */
 export default function Coverflow() {
+  const copy = useCopy()
+  // Showcase order: the featured game (first in the catalogue) sits at index 0 = centre;
+  // other titles with real artwork alternate to its right and left, placeholders fill the far side.
+  const [featured, ...others] = useGames()
+  const real = others.filter((g) => g.img), rest = others.filter((g) => !g.img)
+  const right = real.filter((_, i) => i % 2 === 0), left = real.filter((_, i) => i % 2 === 1)
+  const games = [featured, ...right, ...rest, ...left.reverse()]
+  const n = games.length
   const { openGame } = useGameOverlays()
   const mobile = useMobile()
   // tick changes on every show(), even of the same game, so the title and text animations replay
   const [{ cur, tick }, setView] = useState({ cur: 0, tick: 0 })
-  const go = useCallback((f: (c: number) => number) => setView((v) => ({ cur: (f(v.cur) % n + n) % n, tick: v.tick + 1 })), [])
+  const go = useCallback((f: (c: number) => number) => setView((v) => ({ cur: (f(v.cur) % n + n) % n, tick: v.tick + 1 })), [n])
   const flow = useRef<HTMLDivElement>(null)
   const timer = useRef<ReturnType<typeof setInterval>>(undefined)
   const inView = useRef(false)

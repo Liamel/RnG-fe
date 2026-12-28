@@ -1,4 +1,4 @@
-import { copy } from '../cms/content'
+import { useCopy } from '../cms/content'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import Counter from '../components/Counter'
@@ -11,6 +11,7 @@ import SlotMachine from '../components/SlotMachine'
 import { burst, unlock } from '../lib/quest'
 
 function Hero() {
+  const copy = useCopy()
   const hero = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(false)
@@ -41,7 +42,7 @@ function Hero() {
   }, [])
 
   return (
-    <section className="hero" ref={hero}>
+    <section data-preview="hero" className="hero" ref={hero}>
       {/* Scene render with HUD rings locked to the skull's position in the image */}
       <div className={`hero-stage${active ? ' active' : ''}`} aria-hidden="true" ref={stage}>
         <img src="/assets/skald-scene.webp" alt="" width="1672" height="941" fetchPriority="high" />
@@ -100,18 +101,19 @@ function Hero() {
 }
 
 export default function Home() {
+  const copy = useCopy()
   return (
     <>
       <Hero />
 
       {/* STRIP */}
-      <div className="strip">
+      <div className="strip" data-preview="ticker">
         <Ticker items={[copy.Home_Original_worlds, copy.Home_Signature_characters, copy.Home_Proven_maths, copy.Home_Seamless_wallet_API, copy.Home_25_regulated_markets, copy.Home_Mobile_first, copy.Home_Free_rounds_tournaments]} />
         <HiddenRune page="home" style={{ right: '2%', top: '50%', transform: 'translateY(-50%)' }} />
       </div>
 
       {/* WORLDS */}
-      <section>
+      <section data-preview="showcase">
         <div className="wrap">
           <div className="sec-head">
             <div>
@@ -126,7 +128,7 @@ export default function Home() {
       </section>
 
       {/* NUMBERS */}
-      <section style={{ paddingTop: 0 }}>
+      <section data-preview="figures" style={{ paddingTop: 0 }}>
         <div className="wrap cells c4">
           <div className="cell reveal"><span className="n">{copy.Home_01_Portfolio}</span><Counter to={copy.Home_Portfolio_number} suffix="+" /><p>{copy.Home_Original_titles_live_and}</p></div>
           <div className="cell reveal d1"><span className="n">{copy.Home_02_Reach}</span><Counter to={copy.Home_Reach_number} suffix="+" /><p>{copy.Home_Regulated_markets_supported}</p></div>
@@ -136,7 +138,7 @@ export default function Home() {
       </section>
 
       {/* SPIN THE SAGA (XP-only mini game) */}
-      <section className="spin-sec">
+      <section data-preview="spin" className="spin-sec">
         <div className="wrap split">
           <div className="copy">
             <span className="label reveal">{copy.Home_Mini_game_Free_play}</span>
@@ -149,7 +151,7 @@ export default function Home() {
       </section>
 
       {/* DNA */}
-      <section>
+      <section data-preview="dna">
         <div className="wrap split">
           <div className="visual reveal">
             <div className="beam-x b2" /><div className="beam-x" /><div className="floor" />
@@ -166,7 +168,7 @@ export default function Home() {
       </section>
 
       {/* INTEGRATION */}
-      <section>
+      <section data-preview="connect">
         <div className="wrap split">
           <div className="copy">
             <span className="label reveal">{copy.Home_Connect_your_next_chapter}</span>

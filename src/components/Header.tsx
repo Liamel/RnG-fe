@@ -1,7 +1,7 @@
-import { copy } from '../cms/content'
+import { useCopy } from '../cms/content'
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
-import { NAV_LINKS } from '../data/nav'
+import { navigation } from '../data/nav'
 import { Logo } from './Logo'
 
 // Display settings live on <html> (data-theme / data-crt), applied before first paint by index.html
@@ -12,6 +12,8 @@ const time = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', min
 
 /** Console system bar: clock, theme and CRT toggles; Q / E cycle through the pages. */
 export default function Header() {
+  const copy = useCopy()
+  const links = navigation(copy)
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
@@ -35,9 +37,9 @@ export default function Header() {
     setCrt(!crt)
   }
 
-  const idx = NAV_LINKS.findIndex(([to]) => to === pathname)
+  const idx = links.findIndex(([to]) => to === pathname)
   const step = (d: number) => {
-    if (NAV_LINKS.length) navigate(NAV_LINKS[(Math.max(idx, 0) + d + NAV_LINKS.length) % NAV_LINKS.length][0])
+    if (links.length) navigate(links[(Math.max(idx, 0) + d + links.length) % links.length][0])
   }
 
   useEffect(() => setOpen(false), [pathname])
@@ -63,7 +65,7 @@ export default function Header() {
       <div className="wrap nav">
         <Link to="/" aria-label="Skald Gaming home"><Logo /></Link>
         <ul className="nav-links">
-          {NAV_LINKS.map(([to, label], i) => (
+          {links.map(([to, label], i) => (
             <li key={to}><Link to={to} className={pathname === to ? 'active' : ''}><span>0{i + 1}</span>{label}</Link></li>
           ))}
         </ul>
@@ -75,7 +77,7 @@ export default function Header() {
           </button>
           <button className="set-toggle crt-toggle" type="button" aria-label={crt ? 'Turn CRT effect off' : 'Turn CRT effect on'} aria-pressed={crt} onClick={toggleCrt}><i />CRT</button>
           {copy.Menu_Partner_with_us && <Link className="btn btn-line nav-cta" to="/contact">{copy.Menu_Partner_with_us} <span className="ar">↗</span></Link>}
-          {NAV_LINKS.length > 0 && <button className="nav-toggle" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(!open)}><span /><span /><span /></button>}
+          {links.length > 0 && <button className="nav-toggle" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(!open)}><span /><span /><span /></button>}
         </div>
       </div>
     </header>

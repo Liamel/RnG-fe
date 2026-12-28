@@ -1,16 +1,18 @@
-import { copy } from '../cms/content'
+import { useCopy } from '../cms/content'
 import { Link } from 'react-router'
-import { NAV_LINKS } from '../data/nav'
+import { navigation } from '../data/nav'
 import { Logo } from './Logo'
 import { Runes } from './Signal'
 
 export default function Footer() {
+  const copy = useCopy()
+  const links = navigation(copy)
   return (
-    <footer className="site-footer">
+    <footer data-preview="footer" className="site-footer">
       <div className="wrap">
         <div className="footer-grid">
           <div><Logo /><p>{copy.Footer_An_independent_game_studio}</p></div>
-          <div><h4>{copy.Footer_Navigate}</h4><ul>{NAV_LINKS.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}</ul></div>
+          <div><h4>{copy.Footer_Navigate}</h4><ul>{links.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}</ul></div>
           <div><h4>{copy.Footer_Games}</h4><ul>
             {copy.Footer_All_games && <li><Link to="/games">{copy.Footer_All_games}</Link></li>}{copy.Footer_Video_Slots && <li><Link to="/games#slots">{copy.Footer_Video_Slots}</Link></li>}</ul></div>
           <div><h4>{copy.Footer_Contact}</h4><ul>

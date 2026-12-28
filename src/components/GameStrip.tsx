@@ -1,7 +1,8 @@
-import { copy } from '../cms/content'
+import { useCopy } from '../cms/content'
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
-import { GAMES, typeLabel } from '../data/games'
+import defaults from '../cms/defaults.json'
+import { gamesFor, useGames, typeLabel } from '../data/games'
 import { useGameOverlays } from '../lib/overlays'
 import { DemoButton } from './GameArt'
 
@@ -14,7 +15,7 @@ const C = {
   groupPosition: [-.9, .1, .32] as const, groupRotation: [-.02, .28, -.03] as const,
   wheelDirection: -1, wheelFactor: .52,
 }
-const games = GAMES.filter((g) => g.img)
+const games = gamesFor(defaults).filter((g) => g.img)
 const n = games.length
 // two laps, so the wrap-around happens off screen even on wide viewports
 const cards = [...games, ...games]
@@ -42,12 +43,13 @@ const fragmentShader = /* glsl */`
   void main() { gl_FragColor = vec4(texture2D(uMap, vUv).rgb, uOpacity); }`
 
 export default function GameStrip() {
+  const copy = useCopy()
   const { openGame } = useGameOverlays()
   const section = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
   const [hover, setHover] = useState(false)
-  const g = games[active]
+  const g = useGames().find(game => game.id === games[active].id)!
 
   useEffect(() => {
     const el = stage.current!, sec = section.current!
@@ -194,7 +196,7 @@ export default function GameStrip() {
   }, [openGame])
 
   return (
-    <section className="game-strip" ref={section} aria-label="Games strip">
+    <section data-preview="strip" className="game-strip" ref={section} aria-label="Games strip">
       <div className={`game-strip-stage${hover ? ' hover' : ''}`} ref={stage}>
         <div className="game-strip-hud">
           <div className="game-strip-num">{pad(active + 1)}<small>/ {pad(n)}</small></div>

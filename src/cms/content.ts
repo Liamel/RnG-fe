@@ -1,7 +1,9 @@
+import { createContext, useContext } from 'react'
 import defaults from './defaults.json'
 
-export type Field = keyof typeof defaults
-export type Snapshot = { revision: number, values: Partial<typeof defaults> }
+export type Copy = typeof defaults
+export type Field = keyof Copy
+export type Snapshot = { revision: number, values: Partial<Copy> }
 
-// Populate before importing the app, including its module-level menu and game data.
-export const copy = { ...defaults }
+export const Content = createContext<Copy>(defaults)
+export const useCopy = () => useContext(Content)

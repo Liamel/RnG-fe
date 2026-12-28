@@ -24,17 +24,21 @@ if (COMING_SOON && !content?.editing) {
     root.render(<StrictMode><ComingSoon /></StrictMode>)
   })
 } else {
-  const { copy } = await import('./cms/content')
-  Object.assign(copy, content?.snapshot.values)
-  const Editor = content?.editing ? (await import('./cms/Editor')).default : null
-  void Promise.all([import('./App.tsx'), import('react-router')]).then(([{ default: App }, { BrowserRouter }]) => {
-    root.render(
-      <StrictMode>
-        <BrowserRouter>
-          <App />
-          {Editor && content && <Editor revision={content.snapshot.revision} />}
-        </BrowserRouter>
-      </StrictMode>,
-    )
-  })
+  const { BrowserRouter } = await import('react-router')
+  const editing = content?.editing
+  const full = editing && location.pathname === '/cms'
+  const App = full ? null : (await import('./App.tsx')).default
+  const site = App && <App />
+  const Editor = editing ? (await import('./cms/Editor')).default : null
+  const { Content } = await import('./cms/content')
+  const { default: defaults } = await import('./cms/defaults.json')
+  root.render(
+    <StrictMode>
+      <BrowserRouter>
+        {Editor && content
+          ? <Editor snapshot={content.snapshot} full={!!full}>{site}</Editor>
+          : <Content value={{ ...defaults, ...content?.snapshot.values }}>{site}</Content>}
+      </BrowserRouter>
+    </StrictMode>,
+  )
 }

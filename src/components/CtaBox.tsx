@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 /** The glass call-to-action box that closes every page. */
 export default function CtaBox({ label, title, lead, to, cta }: { label: string; title: ReactNode; lead?: string; to: string; cta: string }) {
   return (
-    <section className="final">
+    <section data-preview="action" className="final">
       <div className="wrap">
         <div className="cta-box reveal">
           <div className="orbit" />

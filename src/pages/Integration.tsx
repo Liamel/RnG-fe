@@ -1,4 +1,4 @@
-import { copy } from '../cms/content'
+import { useCopy } from '../cms/content'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import CtaBox from '../components/CtaBox'
@@ -56,9 +56,10 @@ function CodeBlock() {
 }
 
 export default function Integration() {
+  const copy = useCopy()
   return (
     <>
-      <section className="page-hero">
+      <section data-preview="hero" className="page-hero">
         <div className="wrap row">
           <div>
             <span className="idx">{copy.Integration_S_004_Integration}</span>
@@ -74,7 +75,7 @@ export default function Integration() {
         </div>
       </section>
 
-      <section>
+      <section data-preview="steps">
         <div className="wrap">
           <div className="sec-head"><div><span className="label reveal">{copy.Integration_Path_to_launch}</span><h2 className="reveal d1">{copy.Integration_Four_steps}<br /><span className="r">{copy.Integration_Zero_drama}</span></h2></div></div>
           <div className="cells c4">
@@ -86,7 +87,7 @@ export default function Integration() {
         </div>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
+      <section data-preview="developer" style={{ paddingTop: 0 }}>
         <div className="wrap split">
           <div className="copy">
             <span className="label reveal">{copy.Integration_Developerfirst}</span>
@@ -98,7 +99,7 @@ export default function Integration() {
         </div>
       </section>
 
-      <section id="specs" style={{ paddingTop: 0 }}>
+      <section data-preview="specs" id="specs" style={{ paddingTop: 0 }}>
         <div className="wrap split" style={{ alignItems: 'start' }}>
           <div>
             <span className="label reveal">{copy.Integration_Tech_specs}</span>
@@ -118,7 +119,7 @@ export default function Integration() {
         </div>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
+      <section data-preview="partners" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="sec-head"><div><span className="label reveal">{copy.Integration_Certifications_amp_partners}</span></div></div>
           {/* Replace with real licence / test-lab / aggregator logos */}
